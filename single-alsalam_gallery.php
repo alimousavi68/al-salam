@@ -289,10 +289,6 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!items || !items.length) return;
 
     function localizeDigits(str) {
-        if (lang === 'fa') {
-            var fa = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-            return String(str).replace(/\d/g, function(d) { return fa[d]; });
-        }
         if (lang === 'ar') {
             var ar = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
             return String(str).replace(/\d/g, function(d) { return ar[d]; });

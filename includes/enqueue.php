@@ -78,7 +78,7 @@ function alsalam_head_resource_hints() {
         return;
     }
 
-    $is_rtl = is_rtl() || (function_exists('pll_current_language') && in_array(pll_current_language(), array('ar', 'fa'), true));
+    $is_rtl = is_rtl() || (function_exists('pll_current_language') && pll_current_language() === 'ar');
     if ($is_rtl) {
         $preload_fonts = array(
             ALSALAM_URI . '/assets/fonts/cairo/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS8p4_RHH1.woff2',

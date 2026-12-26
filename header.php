@@ -35,7 +35,7 @@ defined('ABSPATH') || exit;
             --font-heading-ar: '<?php echo esc_attr(get_theme_mod('_alsalam_font_heading_ar', 'Cairo')); ?>', sans-serif;
             --font-body-en: '<?php echo esc_attr(get_theme_mod('_alsalam_font_body_en', 'Inter')); ?>', sans-serif;
             --font-body-ar: '<?php echo esc_attr(get_theme_mod('_alsalam_font_body_ar', 'Tajawal')); ?>', sans-serif;
-            <?php $is_rtl = is_rtl() || (function_exists('pll_current_language') && in_array(pll_current_language(), ['ar', 'fa'], true)); ?>
+            <?php $is_rtl = is_rtl() || (function_exists('pll_current_language') && pll_current_language() === 'ar'); ?>
             --font-sans: <?php echo $is_rtl ? 'var(--font-body-ar)' : 'var(--font-body-en)'; ?>;
             --font-heading: <?php echo $is_rtl ? 'var(--font-heading-ar)' : 'var(--font-heading-en)'; ?>;
         }

@@ -13,27 +13,15 @@ $heroSlides_json = ($suffix ? get_theme_mod('_alsalam_hero_slides' . $suffix) : 
 $heroSlides      = json_decode($heroSlides_json, true);
 if (!is_array($heroSlides) || empty($heroSlides)) {
     // Fallback if empty
-    if ($current_lang === 'fa') {
-        $heroSlides = array(
-            array(
-                'badge1' => 'السلام',
-                'badge2' => 'صنایع دارویی',
-                'title'  => 'تولید داروهای استریل',
-                'sub'    => 'تولید مبتنی بر استانداردهای GMP اروپا',
-                'desc'   => 'عرضه محلول‌های تزریقی و سرم‌های استریل مطابق با چارچوب‌های نظارتی بین‌المللی.'
-            )
-        );
-    } else {
-        $heroSlides = array(
-            array(
-                'badge1' => 'AL-SALAM',
-                'badge2' => ($current_lang === 'ar' ? 'الشركة' : 'COMPANY'),
-                'title'  => ($current_lang === 'ar' ? 'صناعة دوائية معقمة' : 'Sterile Pharmaceutical'),
-                'sub'    => ($current_lang === 'ar' ? 'تصنيع وفق معايير التصنيع الجيد GMP الأوروبية' : 'Manufacturing Built on European GMP Standards'),
-                'desc'   => ($current_lang === 'ar' ? 'تقديم محاليل وريدية علاجية عالية النقاء تتوافق مع الأطر التنظيمية العالمية.' : 'Setting the gold standard in Iraq for parenteral solutions.')
-            )
-        );
-    }
+    $heroSlides = array(
+        array(
+            'badge1' => 'AL-SALAM',
+            'badge2' => ($current_lang === 'ar' ? 'الشركة' : 'COMPANY'),
+            'title'  => ($current_lang === 'ar' ? 'صناعة دوائية معقمة' : 'Sterile Pharmaceutical'),
+            'sub'    => ($current_lang === 'ar' ? 'تصنيع وفق معايير التصنيع الجيد GMP الأوروبية' : 'Manufacturing Built on European GMP Standards'),
+            'desc'   => ($current_lang === 'ar' ? 'تقديم محاليل وريدية علاجية عالية النقاء تتوافق مع الأطر التنظيمية العالمية.' : 'Setting the gold standard in Iraq for parenteral solutions.')
+        )
+    );
 }
 ?>
 <!-- Hero Section -->

@@ -24,7 +24,7 @@ if (!function_exists('pll_e')) {
  * (useful in admin-ajax.php requests where current language cookie/query may be absent).
  *
  * @param string $string Source English string.
- * @param string $lang   Optional language slug (e.g. 'en', 'ar', 'fa').
+ * @param string $lang   Optional language slug (e.g. 'en', 'ar').
  * @return string
  */
 if (!function_exists('alsalam_translate')) {
@@ -630,7 +630,7 @@ if (!function_exists('alsalam_get_about_defaults')) {
 }
 
 /**
- * Return active Polylang theme_mod suffix ('' for default language, '_ar', '_fa', etc.).
+ * Return active Polylang theme_mod suffix ('' for default language, '_ar', etc.).
  *
  * @return string
  */
@@ -646,11 +646,11 @@ if (!function_exists('alsalam_get_lang_suffix')) {
 }
 
 /**
- * Convert Western Arabic numerals (0-9) to Persian numerals (۰-۹) for Persian
- * or Eastern Arabic-Indic numerals (٠-٩) for Arabic. Otherwise return unchanged.
+ * Convert Western Arabic numerals (0-9) to Eastern Arabic-Indic numerals (٠-٩)
+ * for Arabic. Otherwise return unchanged.
  *
- * Usage: echo alsalam_number(42);      // outputs ٤٢ in Arabic or ۴۲ in Persian
- *        echo alsalam_number('500ml'); // outputs ٥٠٠ml in Arabic or ۵۰۰ml in Persian
+ * Usage: echo alsalam_number(42);      // outputs ٤٢ in Arabic
+ *        echo alsalam_number('500ml'); // outputs ٥٠٠ml in Arabic
  *
  * @param  string|int $value The number or string containing numbers.
  * @return string
@@ -664,14 +664,12 @@ if (!function_exists('alsalam_number')) {
             $lang = 'ar';
         }
 
-        if ($lang !== 'ar' && $lang !== 'fa') {
+        if ($lang !== 'ar') {
             return (string) $value;
         }
 
         $western = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-        $digits  = ($lang === 'fa')
-            ? ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹']
-            : ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+        $digits  = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
         return str_replace($western, $digits, (string) $value);
     }
 }

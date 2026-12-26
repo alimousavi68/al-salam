@@ -747,13 +747,13 @@ function alsalam_render_message_viewer_page() {
 // 3b. Request Language Detection, Honeypot & IP Transient Rate Limiting Guard
 function alsalam_detect_request_lang() {
     $lang = sanitize_key(wp_unslash($_POST['lang'] ?? ''));
-    if ($lang !== '' && in_array($lang, ['en', 'ar', 'fa'], true)) {
+    if ($lang !== '' && in_array($lang, ['en', 'ar'], true)) {
         return $lang;
     }
     $ref = wp_get_referer();
     if (is_string($ref) && $ref !== '') {
         $path = (string) parse_url($ref, PHP_URL_PATH);
-        if (preg_match('#^/(ar|fa)(/|$)#', $path, $m)) {
+        if (preg_match('#^/(ar)(/|$)#', $path, $m)) {
             return $m[1];
         }
     }

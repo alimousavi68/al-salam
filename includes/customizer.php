@@ -135,7 +135,7 @@ function alsalam_customize_register($wp_customize) {
 
     $wp_customize->add_setting('_alsalam_font_heading_ar', ['default' => 'Cairo', 'sanitize_callback' => 'sanitize_text_field']);
     $wp_customize->add_control('_alsalam_font_heading_ar', [
-        'label' => __('Heading Font (RTL: AR / FA)', 'alsalam'), 'section' => 'sec_global_typo', 'type' => 'select',
+        'label' => __('Heading Font (RTL: AR)', 'alsalam'), 'section' => 'sec_global_typo', 'type' => 'select',
         'choices' => ['Cairo' => 'Cairo', 'Tajawal' => 'Tajawal'],
     ]);
 
@@ -147,7 +147,7 @@ function alsalam_customize_register($wp_customize) {
 
     $wp_customize->add_setting('_alsalam_font_body_ar', ['default' => 'Tajawal', 'sanitize_callback' => 'sanitize_text_field']);
     $wp_customize->add_control('_alsalam_font_body_ar', [
-        'label' => __('Body Font (RTL: AR / FA)', 'alsalam'), 'section' => 'sec_global_typo', 'type' => 'select',
+        'label' => __('Body Font (RTL: AR)', 'alsalam'), 'section' => 'sec_global_typo', 'type' => 'select',
         'choices' => ['Tajawal' => 'Tajawal', 'Cairo' => 'Cairo'],
     ]);
 
@@ -209,7 +209,7 @@ function alsalam_customize_register($wp_customize) {
     $wp_customize->add_setting('_alsalam_header_lang_switcher', ['default' => '1', 'sanitize_callback' => 'absint']);
     $wp_customize->add_control(new Alsalam_Toggle_Control($wp_customize, '_alsalam_header_lang_switcher', [
         'label'       => __('Enable Language Switcher', 'alsalam'),
-        'description' => __('Show EN / AR / FA selector in the header.', 'alsalam'),
+        'description' => __('Show EN / AR selector in the header.', 'alsalam'),
         'section'     => 'sec_header_action',
     ]));
 
