@@ -14,18 +14,20 @@ $posts_page_id = get_option('page_for_posts');
 $hero_title    = $posts_page_id ? get_post_meta($posts_page_id, '_alsalam_hero_title', true) : '';
 $hero_subtitle = $posts_page_id ? get_post_meta($posts_page_id, '_alsalam_hero_subtitle', true) : '';
 
+if (!$hero_title) {
     $hero_title = pll__('News & <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-light to-teal-300">Events</span>');
-
-if (!$hero_subtitle) {
-    $hero_subtitle = __('Discover the latest developments in parenteral sterile manufacturing, clinical facility upgrades, and medical news.', 'alsalam');
 }
 
-$categories = get_categories(['hide_empty' => false]);
+if (!$hero_subtitle) {
+    $hero_subtitle = pll__('Discover the latest developments in parenteral sterile manufacturing, clinical facility upgrades, and medical news.');
+}
+
+$categories = get_categories(['hide_empty' => true]);
 $current_cat = get_queried_object_id();
 ?>
 
 <!-- Main Content Layout -->
-<main class="flex-grow">
+<main id="main-content" class="flex-grow">
   
   <!-- SUBPAGE HERO / BANNER -->
   <section class="relative bg-[#041424] min-h-[400px] flex flex-col justify-end pb-16 overflow-hidden">
@@ -34,14 +36,15 @@ $current_cat = get_queried_object_id();
     <div class="absolute inset-0 z-[2] bg-primary/10 backdrop-blur-sm"></div>
 
     <!-- Layer 2: Decoration PNG Images matching homepage hero -->
+    <?php $hm_deco_tr = alsalam_img('top-right-bg.png'); $hm_deco_bl = alsalam_img('bottom-left.png'); ?>
     <img 
-      src="<?php echo esc_url(alsalam_img('top-right-bg.png')); ?>" 
+      src="<?php echo esc_url($hm_deco_tr); ?>" <?php echo alsalam_img_dim_attrs($hm_deco_tr); ?> decoding="async"
       alt="" 
       class="absolute top-0 end-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" 
       role="presentation"
     >
     <img 
-      src="<?php echo esc_url(alsalam_img('bottom-left.png')); ?>" 
+      src="<?php echo esc_url($hm_deco_bl); ?>" <?php echo alsalam_img_dim_attrs($hm_deco_bl); ?> decoding="async"
       alt="" 
       class="absolute bottom-0 start-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" 
       role="presentation"
@@ -50,10 +53,10 @@ $current_cat = get_queried_object_id();
     <!-- Hero Banner Content -->
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center pt-36">
       <!-- Breadcrumbs -->
-      <nav class="flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-white/50 tracking-wider uppercase font-sans">
+      <nav aria-label="<?php echo esc_attr(pll__('Breadcrumb')); ?>" class="flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-white/50 tracking-wider uppercase font-sans">
         <a href="<?php echo esc_url(home_url('/')); ?>" class="hover:text-primary-light transition-colors duration-200"><?php echo esc_html(pll__('Home')); ?></a>
-        <span class="text-white/30 font-light">/</span>
-        <span class="text-white/85"><?php echo esc_html(pll__('News & Events')); ?></span>
+        <span class="text-white/30 font-light" aria-hidden="true">/</span>
+        <span class="text-white/85" aria-current="page"><?php echo esc_html(pll__('News & Events')); ?></span>
       </nav>
       
       <!-- Title -->
@@ -99,7 +102,7 @@ $current_cat = get_queried_object_id();
               <!-- Category Badge -->
               <?php 
               $cats = get_the_category();
-              $cat_name = !empty($cats) ? $cats[0]->name : __('General', 'alsalam');
+              $cat_name = !empty($cats) ? $cats[0]->name : pll__('General');
               ?>
               <span class="absolute top-6 start-6 bg-[#041424] text-primary-light text-xs font-bold px-4 py-2 rounded-full border border-white/10 uppercase tracking-wider">
                 <?php echo esc_html(pll__('Featured')); ?> · <?php echo esc_html(pll__($cat_name)); ?>
@@ -184,9 +187,9 @@ $current_cat = get_queried_object_id();
             </div>
 
             <!-- Typography & Content -->
-            <h3 class="text-xl font-bold text-slate-900 mb-2 leading-tight tracking-tight font-heading">
+            <h2 class="text-xl font-bold text-slate-900 mb-2 leading-tight tracking-tight font-heading">
               <a href="<?php the_permalink(); ?>" class="hover:text-primary transition-colors"><?php the_title(); ?></a>
-            </h3>
+            </h2>
             <p class="text-sm text-slate-500 mb-6 line-clamp-2 leading-relaxed">
               <?php echo wp_trim_words(get_the_excerpt(), 18, '...'); ?>
             </p>

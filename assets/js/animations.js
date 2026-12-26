@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'use strict';
 
     function revealAllElements() {
-        document.querySelectorAll('.gsap-reveal, .gsap-fade-up, .gsap-zoom-in, .gsap-stagger-item, .infra-stagger-item, .why-stagger-item').forEach(el => {
+        document.querySelectorAll('.gsap-reveal, .gsap-fade-up, .gsap-zoom-in, .gsap-stagger-item, .infra-stagger-item, .why-stagger-item, .cap-stagger-item').forEach(el => {
             el.style.visibility = 'visible';
             el.style.opacity = '1';
         });
@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Ensure GSAP and ScrollTrigger are loaded
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-        console.warn('GSAP or ScrollTrigger is not loaded.');
         revealAllElements();
         return;
     }
@@ -18,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
         gsap.registerPlugin(ScrollTrigger);
     } catch (e) {
-        console.error('GSAP plugin registration failed:', e);
         revealAllElements();
         return;
     }
@@ -37,9 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         try {
             gsap.fromTo(targets, fromVars, toVars);
-        } catch (err) {
-            console.warn('GSAP animation error:', err);
-        }
+        } catch (err) {}
     }
 
     // ==========================================
@@ -74,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
         }
-    } catch (e) { console.warn('Hero GSAP error:', e); }
+    } catch (e) {}
 
     // ==========================================
     // 2. About Section Animations
@@ -105,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         autoAlpha: 1, x: 0, duration: 1, ease: 'power3.out',
                         scrollTrigger: {
                             trigger: aboutSection,
-                            start: 'top 75%'
+                            start: 'top 92%'
                         }
                     }
                 );
@@ -119,13 +115,48 @@ document.addEventListener('DOMContentLoaded', () => {
                         autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out',
                         scrollTrigger: {
                             trigger: aboutSection,
-                            start: 'top 70%'
+                            start: 'top 92%'
                         }
                     }
                 );
             }
         }
-    } catch (e) { console.warn('About GSAP error:', e); }
+    } catch (e) {}
+
+    // ==========================================
+    // 2b. Capabilities Section Animations
+    // ==========================================
+    try {
+        const capSection = document.getElementById('capabilities');
+        if (capSection) {
+            const capHeader = capSection.querySelector('header.gsap-fade-up');
+            if (capHeader) {
+                safeFromTo(capHeader,
+                    { autoAlpha: 0, y: 24 },
+                    {
+                        autoAlpha: 1, y: 0, duration: 0.75, ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: capSection,
+                            start: 'top 92%'
+                        }
+                    }
+                );
+            }
+            const capCards = capSection.querySelectorAll('.cap-stagger-item');
+            if (capCards.length) {
+                safeFromTo(capCards,
+                    { autoAlpha: 0, y: 30 },
+                    {
+                        autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: capSection,
+                            start: 'top 92%'
+                        }
+                    }
+                );
+            }
+        }
+    } catch (e) {}
 
     // ==========================================
     // 3. Infrastructure Section Animations
@@ -141,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out',
                         scrollTrigger: {
                             trigger: infraSection,
-                            start: 'top 80%'
+                            start: 'top 92%'
                         }
                     }
                 );
@@ -170,13 +201,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out',
                         scrollTrigger: {
                             trigger: infraSection,
-                            start: 'top 80%'
+                            start: 'top 92%'
                         }
                     }
                 );
             }
         }
-    } catch (e) { console.warn('Infra GSAP error:', e); }
+    } catch (e) {}
 
     // ==========================================
     // 4. Products Section Animations
@@ -192,13 +223,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out',
                         scrollTrigger: {
                             trigger: productsSection,
-                            start: 'top 75%'
+                            start: 'top 92%'
                         }
                     }
                 );
             }
         }
-    } catch (e) { console.warn('Products GSAP error:', e); }
+    } catch (e) {}
 
     // ==========================================
     // 5. Gallery Section Animations
@@ -214,13 +245,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out',
                         scrollTrigger: {
                             trigger: gallerySection,
-                            start: 'top 75%'
+                            start: 'top 92%'
                         }
                     }
                 );
             }
         }
-    } catch (e) { console.warn('Gallery GSAP error:', e); }
+    } catch (e) {}
 
     // ==========================================
     // 6. Why Choose Us Animations
@@ -238,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out',
                             scrollTrigger: {
                                 trigger: whySection,
-                                start: 'top 80%'
+                                start: 'top 92%'
                             }
                         }
                     );
@@ -249,13 +280,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         autoAlpha: 1, x: 0, duration: 0.6, stagger: 0.15, ease: 'power3.out',
                         scrollTrigger: {
                             trigger: whySection,
-                            start: 'top 80%'
+                            start: 'top 92%'
                         }
                     }
                 );
             }
         }
-    } catch (e) { console.warn('Why Choose Us GSAP error:', e); }
+    } catch (e) {}
 
     // ==========================================
     // 7. News Section Animations
@@ -271,13 +302,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out',
                         scrollTrigger: {
                             trigger: newsSection,
-                            start: 'top 80%'
+                            start: 'top 92%'
                         }
                     }
                 );
             }
         }
-    } catch (e) { console.warn('News GSAP error:', e); }
+    } catch (e) {}
 
     // ==========================================
     // 8. Testimonials Section Animations
@@ -293,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out',
                         scrollTrigger: {
                             trigger: testiSection,
-                            start: 'top 80%'
+                            start: 'top 92%'
                         }
                     }
                 );
@@ -314,7 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
         }
-    } catch (e) { console.warn('Testimonials GSAP error:', e); }
+    } catch (e) {}
 
     // ==========================================
     // 9. Features Marquee Animations
@@ -333,7 +364,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             );
         }
-    } catch (e) { console.warn('Marquee GSAP error:', e); }
+    } catch (e) {}
 
     // Refresh ScrollTrigger and safety fallback
     window.addEventListener('load', () => {

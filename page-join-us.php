@@ -19,7 +19,7 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
 ?>
 
 <!-- Main Content Layout -->
-<main class="flex-grow">
+<main id="main-content" class="flex-grow">
   
   <?php if ($show_hero): ?>
   <!-- SUBPAGE HERO / BANNER -->
@@ -29,14 +29,15 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
     <div class="absolute inset-0 z-[2] bg-primary/10 backdrop-blur-sm"></div>
 
     <!-- Layer 2: Decoration PNG Images matching homepage hero -->
+    <?php $ju_deco_tr = alsalam_img('top-right-bg.png'); $ju_deco_bl = alsalam_img('bottom-left.png'); ?>
     <img 
-      src="<?php echo esc_url(alsalam_img('top-right-bg.png')); ?>" 
+      src="<?php echo esc_url($ju_deco_tr); ?>" <?php echo alsalam_img_dim_attrs($ju_deco_tr); ?> decoding="async"
       alt="" 
       class="absolute top-0 end-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" 
       role="presentation"
     >
     <img 
-      src="<?php echo esc_url(alsalam_img('bottom-left.png')); ?>" 
+      src="<?php echo esc_url($ju_deco_bl); ?>" <?php echo alsalam_img_dim_attrs($ju_deco_bl); ?> decoding="async"
       alt="" 
       class="absolute bottom-0 start-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" 
       role="presentation"
@@ -45,10 +46,10 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
     <!-- Hero Banner Content -->
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center pt-36">
       <!-- Breadcrumbs -->
-      <nav class="flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-white/50 tracking-wider uppercase font-sans">
+      <nav aria-label="<?php echo esc_attr(pll__('Breadcrumb')); ?>" class="flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-white/50 tracking-wider uppercase font-sans">
         <a href="<?php echo esc_url(home_url('/')); ?>" class="hover:text-primary-light transition-colors duration-200"><?php echo esc_html(pll__('Home')); ?></a>
-        <span class="text-white/30 font-light">/</span>
-        <span class="text-white/85"><?php the_title(); ?></span>
+        <span class="text-white/30 font-light" aria-hidden="true">/</span>
+        <span class="text-white/85" aria-current="page"><?php the_title(); ?></span>
       </nav>
       
       <!-- Title -->
@@ -87,9 +88,7 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
         <div class="bg-[#F4F7FE] rounded-[30px] p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3" />
-              </svg>
+              <?php echo alsalam_render_facility_icon('globe', 'w-6 h-6'); ?>
             </div>
             <h3 class="text-lg font-bold font-heading text-[#071D2C] mb-2">
               <?php echo esc_html(pll__('European GMP Standards')); ?>
@@ -104,9 +103,7 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
         <div class="bg-[#F4F7FE] rounded-[30px] p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
-              </svg>
+              <?php echo alsalam_render_facility_icon('academic-cap', 'w-6 h-6'); ?>
             </div>
             <h3 class="text-lg font-bold font-heading text-[#071D2C] mb-2">
               <?php echo esc_html(pll__('Clinical Development')); ?>
@@ -121,15 +118,13 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
         <div class="bg-[#F4F7FE] rounded-[30px] p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19 14.5M14.25 3.104c.251.023.501.05.75.082M19 14.5a3.75 3.75 0 01-3.75 3.75H8.75A3.75 3.75 0 015 14.5m14 0V9a3.75 3.75 0 00-3.75-3.75h-6.5A3.75 3.75 0 005 9v5.5" />
-              </svg>
+              <?php echo alsalam_render_facility_icon('beaker', 'w-6 h-6'); ?>
             </div>
             <h3 class="text-lg font-bold font-heading text-[#071D2C] mb-2">
               <?php echo esc_html(pll__('Cutting-Edge Tech')); ?>
             </h3>
             <p class="text-text-secondary text-sm leading-relaxed">
-              <?php echo esc_html(pll__('Operate fully automated Blow-Fill-Seal (BFS) lines and computerized parametric quality assurance systems.')); ?>
+              <?php echo esc_html(pll__('Operate automated sterile filling lines, high-containment isolators, and computerized quality assurance systems.')); ?>
             </p>
           </div>
         </div>
@@ -138,15 +133,13 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
         <div class="bg-[#F4F7FE] rounded-[30px] p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
-              </svg>
+              <?php echo alsalam_render_facility_icon('heart', 'w-6 h-6'); ?>
             </div>
             <h3 class="text-lg font-bold font-heading text-[#071D2C] mb-2">
-              <?php echo esc_html(pll__('Life-Saving Purpose')); ?>
+              <?php echo esc_html(pll__('Healthcare Impact')); ?>
             </h3>
             <p class="text-text-secondary text-sm leading-relaxed">
-              <?php echo esc_html(pll__('Be part of a mission supplying essential Parenteral therapies to critical hospital networks across the nation.')); ?>
+              <?php echo esc_html(pll__('Be part of a mission expanding access to parenteral, oncology, and biologic medicines across regional healthcare networks.')); ?>
             </p>
           </div>
         </div>
@@ -165,13 +158,20 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
           <span class="inline-block rounded-full bg-[#E5F0F6] px-4 py-1.5 text-xs font-bold tracking-wider text-primary-dark uppercase font-sans mb-3">
             <?php echo esc_html(pll__($meta('_alsalam_joinus_form_badge', 'Careers Intake'))); ?>
           </span>
-          <h3 class="text-2xl font-extrabold font-heading text-[#071D2C]"><?php echo esc_html(pll__($meta('_alsalam_joinus_form_title', 'Submit Your Profile'))); ?></h3>
+          <h2 class="text-2xl font-extrabold font-heading text-[#071D2C]"><?php echo esc_html(pll__($meta('_alsalam_joinus_form_title', 'Submit Your Profile'))); ?></h2>
           <p class="text-text-secondary text-sm mt-1"><?php echo esc_html(pll__($meta('_alsalam_joinus_form_desc', 'Fill out your credentials below. Our HR and talent acquisition team will evaluate your clinical or technical experience for relevant vacancies.'))); ?></p>
         </div>
+
+        <div id="joinus-form-feedback" role="status" aria-live="polite" class="hidden mb-6 rounded-2xl px-5 py-4 text-sm font-medium border"></div>
 
         <form id="joinus-form" action="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" method="POST" class="space-y-6">
           <?php wp_nonce_field('alsalam_joinus_submit', 'nonce'); ?>
           <input type="hidden" name="action" value="alsalam_submit_joinus">
+          <input type="hidden" name="lang" value="<?php echo esc_attr(function_exists('pll_current_language') ? pll_current_language() : ''); ?>">
+          <div class="sr-only" aria-hidden="true">
+            <label for="joinus_hp_website">Website Verification</label>
+            <input type="text" id="joinus_hp_website" name="alsalam_hp_website" tabindex="-1" autocomplete="off" value="">
+          </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <!-- Full Name -->
@@ -183,7 +183,7 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
             <!-- Email Address -->
             <div class="flex flex-col gap-2">
               <label for="email" class="text-xs font-bold text-[#071D2C] uppercase tracking-wider"><?php echo esc_html(pll__('Email Address *')); ?></label>
-              <input type="email" id="email" name="email" required placeholder="sarah@example.com" class="w-full bg-[#F4F7FE] border border-slate-200/80 rounded-2xl px-5 py-3.5 text-sm text-text-primary placeholder-slate-400 focus:outline-none focus:border-primary focus:bg-white transition-all duration-200">
+              <input type="email" id="email" name="email" required placeholder="<?php echo esc_attr(pll__('e.g. name@domain.com')); ?>" class="w-full bg-[#F4F7FE] border border-slate-200/80 rounded-2xl px-5 py-3.5 text-sm text-text-primary placeholder-slate-400 focus:outline-none focus:border-primary focus:bg-white transition-all duration-200">
             </div>
           </div>
 
@@ -191,7 +191,7 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
             <!-- Phone Number -->
             <div class="flex flex-col gap-2">
               <label for="phone" class="text-xs font-bold text-[#071D2C] uppercase tracking-wider"><?php echo esc_html(pll__('Phone Number *')); ?></label>
-              <input type="tel" id="phone" name="phone" required placeholder="+964 770 000 0000" class="w-full bg-[#F4F7FE] border border-slate-200/80 rounded-2xl px-5 py-3.5 text-sm text-text-primary placeholder-slate-400 focus:outline-none focus:border-primary focus:bg-white transition-all duration-200">
+              <input type="tel" id="phone" name="phone" required placeholder="<?php echo esc_attr(pll__('+964 770 123 4567')); ?>" class="w-full bg-[#F4F7FE] border border-slate-200/80 rounded-2xl px-5 py-3.5 text-sm text-text-primary placeholder-slate-400 focus:outline-none focus:border-primary focus:bg-white transition-all duration-200">
             </div>
 
             <!-- Target Department -->
@@ -199,12 +199,9 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
               <label for="department" class="text-xs font-bold text-[#071D2C] uppercase tracking-wider"><?php echo esc_html(pll__('Specialized Field / Role *')); ?></label>
               <select id="department" name="department" required class="w-full bg-[#F4F7FE] border border-slate-200/80 rounded-2xl px-5 py-3.5 text-sm text-text-primary focus:outline-none focus:border-primary focus:bg-white transition-all duration-200 appearance-none cursor-pointer">
                 <option value="" disabled selected><?php echo esc_html(pll__('Select your specialization...')); ?></option>
-                <option value="Sterile Production / BFS"><?php echo esc_html(pll__('Sterile Production & BFS Operations')); ?></option>
-                <option value="Quality Assurance & QC"><?php echo esc_html(pll__('Quality Assurance & Microbiological QC')); ?></option>
-                <option value="HVAC & Cleanroom Engineering"><?php echo esc_html(pll__('HVAC & Utility Engineering')); ?></option>
-                <option value="Regulatory & Pharmacovigilance"><?php echo esc_html(pll__('Regulatory Affairs & Dossiers')); ?></option>
-                <option value="Supply Chain & Logistics"><?php echo esc_html(pll__('Pharmaceutical Supply Chain & Logistics')); ?></option>
-                <option value="Commercial & Medical Rep"><?php echo esc_html(pll__('Commercial Sales & Medical Representative')); ?></option>
+                <?php foreach (alsalam_get_joinus_department_options() as $dept_val => $dept_label) : ?>
+                <option value="<?php echo esc_attr($dept_val); ?>"><?php echo esc_html(pll__($dept_label)); ?></option>
+                <?php endforeach; ?>
               </select>
             </div>
           </div>
@@ -219,7 +216,7 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
             <!-- CV / LinkedIn URL -->
             <div class="flex flex-col gap-2">
               <label for="cv_url" class="text-xs font-bold text-[#071D2C] uppercase tracking-wider"><?php echo esc_html(pll__('CV / LinkedIn Profile URL')); ?></label>
-              <input type="url" id="cv_url" name="cv_url" placeholder="https://linkedin.com/in/yourprofile" class="w-full bg-[#F4F7FE] border border-slate-200/80 rounded-2xl px-5 py-3.5 text-sm text-text-primary placeholder-slate-400 focus:outline-none focus:border-primary focus:bg-white transition-all duration-200">
+              <input type="text" id="cv_url" name="cv_url" dir="ltr" placeholder="<?php echo esc_attr(pll__('e.g. https://linkedin.com/in/yourprofile')); ?>" class="w-full bg-[#F4F7FE] border border-slate-200/80 rounded-2xl px-5 py-3.5 text-sm text-text-primary placeholder-slate-400 focus:outline-none focus:border-primary focus:bg-white transition-all duration-200">
             </div>
           </div>
 
@@ -247,36 +244,81 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
 
 </main>
 
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('joinus-form');
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const submitBtn = form.querySelector('button[type="submit"]');
-        if (submitBtn) submitBtn.disabled = true;
+<script data-no-optimize="1">
+  (function() {
+    function initJoinUsForm() {
+      var form = document.getElementById('joinus-form');
+      var feedback = document.getElementById('joinus-form-feedback');
+      if (!form || form.dataset.bound === '1') return;
+      form.dataset.bound = '1';
 
-        const formData = new FormData(form);
-        fetch('<?php echo esc_url(admin_url('admin-ajax.php')); ?>', {
+      var defaultSuccess = '<?php echo esc_js(pll__($meta('_alsalam_joinus_success_alert', 'Thank you! Your career application has been submitted to the AL-SALAM HR team.'))); ?>';
+      var defaultError = '<?php echo esc_js(pll__('Something went wrong. Please try again.')); ?>';
+      var unexpectedError = '<?php echo esc_js(pll__('An unexpected error occurred. Please try again.')); ?>';
+      var sendingLabel = '<?php echo esc_js(pll__('Sending...')); ?>';
+      var ajaxUrl = '<?php echo esc_url(admin_url('admin-ajax.php')); ?>';
+
+      function showJoinFeedback(message, isError) {
+        if (!feedback) return;
+        feedback.textContent = message;
+        feedback.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'text-red-700', 'bg-teal-50', 'border-teal-200', 'text-teal-800');
+        feedback.classList.add(isError ? 'bg-red-50' : 'bg-teal-50', isError ? 'border-red-200' : 'border-teal-200', isError ? 'text-red-700' : 'text-teal-800');
+        feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (feedback) feedback.classList.add('hidden');
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var btnSpan = submitBtn ? submitBtn.querySelector('span') : null;
+        var origText = btnSpan ? btnSpan.textContent : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-70', 'cursor-wait');
+        }
+        if (btnSpan) btnSpan.textContent = sendingLabel;
+
+        var formData = new FormData(form);
+        fetch(ajaxUrl, {
           method: 'POST',
+          credentials: 'same-origin',
           body: formData
         })
-        .then(res => res.json())
-        .then(data => {
-          if (data.success) {
-            alert(data.data.message || '<?php echo esc_js($meta('_alsalam_joinus_success_alert', 'Thank you! Your career application has been submitted to the AL-SALAM HR team.')); ?>');
+        .then(function(res) { return res.text(); })
+        .then(function(rawText) {
+          var data = null;
+          try {
+            data = JSON.parse(rawText);
+          } catch (err) {
+            showJoinFeedback(unexpectedError, true);
+            return;
+          }
+          if (data && data.success) {
             form.reset();
+            showJoinFeedback((data.data && data.data.message) ? data.data.message : defaultSuccess, false);
           } else {
-            alert(data.data.message || 'Error submitting application.');
+            showJoinFeedback((data && data.data && data.data.message) ? data.data.message : defaultError, true);
           }
         })
-        .catch(() => alert('Connection error. Please try again.'))
-        .finally(() => {
-          if (submitBtn) submitBtn.disabled = false;
+        .catch(function() {
+          showJoinFeedback(unexpectedError, true);
+        })
+        .finally(function() {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-70', 'cursor-wait');
+          }
+          if (btnSpan) btnSpan.textContent = origText;
         });
       });
     }
-  });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initJoinUsForm);
+    } else {
+      initJoinUsForm();
+    }
+  })();
 </script>
 
 <?php get_footer(); ?>

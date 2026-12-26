@@ -10,6 +10,7 @@ defined('ABSPATH') || exit;
 
 get_header(); 
 
+$c_defaults = alsalam_get_default_contact_info();
 $meta = function($key) {
     return get_post_meta(get_the_ID(), $key, true);
 };
@@ -19,7 +20,7 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
 ?>
 
   <!-- Main Content Layout -->
-  <main class="flex-grow">
+  <main id="main-content" class="flex-grow">
     
     <?php if ($show_hero): ?>
     <!-- SUBPAGE HERO / BANNER -->
@@ -30,14 +31,15 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
       <div class="absolute inset-0 z-[2] bg-primary/10 backdrop-blur-sm"></div>
 
       <!-- Layer 2: Decoration PNG Images matching homepage hero -->
+      <?php $ct_deco_tr = alsalam_img('top-right-bg.png'); $ct_deco_bl = alsalam_img('bottom-left.png'); ?>
       <img 
-        src="<?php echo alsalam_img('top-right-bg.png'); ?>" 
+        src="<?php echo esc_url($ct_deco_tr); ?>" <?php echo alsalam_img_dim_attrs($ct_deco_tr); ?> decoding="async"
         alt="" 
         class="absolute top-0 end-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" 
         role="presentation"
       >
       <img 
-        src="<?php echo alsalam_img('bottom-left.png'); ?>" 
+        src="<?php echo esc_url($ct_deco_bl); ?>" <?php echo alsalam_img_dim_attrs($ct_deco_bl); ?> decoding="async"
         alt="" 
         class="absolute bottom-0 start-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" 
         role="presentation"
@@ -46,10 +48,10 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
       <!-- Hero Banner Content -->
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center pt-36">
         <!-- Breadcrumbs -->
-        <nav class="flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-white/50 tracking-wider uppercase font-sans">
+        <nav aria-label="<?php echo esc_attr(pll__('Breadcrumb')); ?>" class="flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-white/50 tracking-wider uppercase font-sans">
           <a href="<?php echo home_url('/'); ?>" class="hover:text-primary-light transition-colors duration-200"><?php echo esc_html(pll__('Home')); ?></a>
-          <span class="text-white/30 font-light">/</span>
-          <span class="text-white/85"><?php the_title(); ?></span>
+          <span class="text-white/30 font-light" aria-hidden="true">/</span>
+          <span class="text-white/85" aria-current="page"><?php the_title(); ?></span>
         </nav>
         
         <!-- Title -->
@@ -79,19 +81,17 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
           <div class="bg-[#F4F7FE] rounded-[30px] p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                </svg>
+                <?php echo alsalam_render_facility_icon('map-point', 'w-6 h-6'); ?>
               </div>
-              <h3 class="text-lg font-bold font-heading text-[#071D2C] mb-2">
-                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_facility_title') ?: 'Our Facility')); ?>
-              </h3>
+              <h2 class="text-lg font-bold font-heading text-[#071D2C] mb-2">
+                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_facility_title') ?: $c_defaults['facility_title'])); ?>
+              </h2>
               <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_facility_desc') ?: 'AL-SALAM Pharmaceutical Plant, Industrial Zone, Baghdad, Iraq.')); ?>
+                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_facility_desc') ?: $c_defaults['facility_desc'])); ?>
               </p>
             </div>
-            <a href="https://maps.google.com" target="_blank" class="text-xs font-bold text-primary hover:text-primary-dark tracking-wider uppercase inline-flex items-center gap-1.5 transition-colors duration-200">
+            <?php $map_direct_url = $meta('_alsalam_contact_map_url') ?: $c_defaults['map_url']; ?>
+            <a href="<?php echo esc_url($map_direct_url); ?>" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-primary hover:text-primary-dark tracking-wider uppercase inline-flex items-center gap-1.5 transition-colors duration-200">
               <span><?php echo esc_html(pll__('Open in Maps')); ?></span>
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 rtl:-scale-x-100">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
@@ -103,25 +103,27 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
           <div class="bg-[#F4F7FE] rounded-[30px] p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.824-1.802-5.122-4.1-6.92-6.92l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-                </svg>
+                <?php echo alsalam_render_facility_icon('phone', 'w-6 h-6'); ?>
               </div>
-              <h3 class="text-lg font-bold font-heading text-[#071D2C] mb-2">
-                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_phone_title') ?: 'Call Us Direct')); ?>
-              </h3>
+              <h2 class="text-lg font-bold font-heading text-[#071D2C] mb-2">
+                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_phone_title') ?: $c_defaults['phone_title'])); ?>
+              </h2>
               <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_phone_desc') ?: 'Our customer support and clinical representatives are available.')); ?>
+                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_phone_desc') ?: $c_defaults['phone_desc'])); ?>
               </p>
             </div>
-            <div class="flex flex-col gap-1">
+            <div class="flex flex-col gap-1 items-start">
               <?php 
-              $phones = get_post_meta(get_the_ID(), '_alsalam_contact_phones', true);
-              if (empty($phones)) $phones = ['+964 770 000 0000', '+964 780 000 0000'];
-              foreach ((array)$phones as $phone): 
+              $phones = array_filter((array) get_post_meta(get_the_ID(), '_alsalam_contact_phones', true), function($p) {
+                  return trim((string) $p) !== '';
+              });
+              if (!empty($phones)) :
+                  foreach ($phones as $phone) : 
               ?>
-              <a href="tel:<?php echo esc_attr(str_replace(' ', '', $phone)); ?>" class="text-sm font-bold text-[#071D2C] hover:text-primary transition-colors"><?php echo esc_html($phone); ?></a>
-              <?php endforeach; ?>
+              <a href="tel:<?php echo esc_attr(str_replace(' ', '', $phone)); ?>" dir="ltr" class="text-sm font-bold text-[#071D2C] hover:text-primary transition-colors inline-block text-left"><?php echo esc_html($phone); ?></a>
+              <?php endforeach; else : ?>
+              <span class="text-xs font-medium text-slate-500"><?php echo esc_html(pll__('Direct phone lines will be updated shortly.')); ?></span>
+              <?php endif; ?>
             </div>
           </div>
 
@@ -129,22 +131,22 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
           <div class="bg-[#F4F7FE] rounded-[30px] p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                </svg>
+                <?php echo alsalam_render_facility_icon('email', 'w-6 h-6'); ?>
               </div>
-              <h3 class="text-lg font-bold font-heading text-[#071D2C] mb-2">
-                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_email_title') ?: 'Email Channels')); ?>
-              </h3>
+              <h2 class="text-lg font-bold font-heading text-[#071D2C] mb-2">
+                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_email_title') ?: $c_defaults['email_title'])); ?>
+              </h2>
               <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_email_desc') ?: 'Drop us a message and our specialists will respond within 24 hours.')); ?>
+                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_email_desc') ?: $c_defaults['email_desc'])); ?>
               </p>
             </div>
             <div class="flex flex-col gap-1">
               <?php 
-              $emails = get_post_meta(get_the_ID(), '_alsalam_contact_emails', true);
-              if (empty($emails)) $emails = ['info@alsalam-pharma.com', 'sales@alsalam-pharma.com'];
-              foreach ((array)$emails as $email): 
+              $emails = array_filter((array) get_post_meta(get_the_ID(), '_alsalam_contact_emails', true), function($e) {
+                  return trim((string) $e) !== '';
+              });
+              if (empty($emails)) $emails = $c_defaults['emails'];
+              foreach ($emails as $email): 
               ?>
               <a href="mailto:<?php echo esc_attr($email); ?>" class="text-sm font-bold text-[#071D2C] hover:text-primary transition-colors break-words"><?php echo esc_html($email); ?></a>
               <?php endforeach; ?>
@@ -155,20 +157,18 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
           <div class="bg-[#F4F7FE] rounded-[30px] p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+                <?php echo alsalam_render_facility_icon('clock', 'w-6 h-6'); ?>
               </div>
-              <h3 class="text-lg font-bold font-heading text-[#071D2C] mb-2">
-                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_hours_title') ?: 'Shift Schedules')); ?>
-              </h3>
+              <h2 class="text-lg font-bold font-heading text-[#071D2C] mb-2">
+                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_hours_title') ?: $c_defaults['hours_title'])); ?>
+              </h2>
               <p class="text-text-secondary text-sm leading-relaxed mb-4">
-                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_hours_desc') ?: 'Our offices are active during corporate weekdays.')); ?>
+                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_hours_desc') ?: $c_defaults['hours_desc'])); ?>
               </p>
             </div>
             <div>
-              <p class="text-sm font-bold text-[#071D2C]"><?php echo wp_kses_post(pll__($meta('_alsalam_contact_hours_val') ?: 'Sun - Thu: 8:00 AM - 4:00 PM')); ?></p>
-              <p class="text-xs text-text-secondary"><?php echo wp_kses_post(pll__($meta('_alsalam_contact_hours_closed') ?: 'Closed on Friday & Saturday')); ?></p>
+              <p class="text-sm font-bold text-[#071D2C]"><?php echo wp_kses_post(pll__($meta('_alsalam_contact_hours_val') ?: $c_defaults['hours_val'])); ?></p>
+              <p class="text-xs text-text-secondary"><?php echo wp_kses_post(pll__($meta('_alsalam_contact_hours_closed') ?: $c_defaults['hours_closed'])); ?></p>
             </div>
           </div>
 
@@ -189,19 +189,25 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
           <div class="lg:col-span-7 bg-white rounded-[30px] p-8 sm:p-10 shadow-xl border border-slate-100 flex flex-col justify-between">
             <div>
               <span class="inline-block rounded-full bg-[#E5F0F6] px-4 py-1.5 text-sm font-semibold tracking-wide text-slate-800 font-sans mb-4">
-                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_form_badge') ?: 'Message Us')); ?>
+                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_form_badge') ?: $c_defaults['form_badge'])); ?>
               </span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-[#071D2C] tracking-tight mb-2 font-heading leading-tight">
-                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_form_title') ?: 'Send a Direct Message')); ?>
+                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_form_title') ?: $c_defaults['form_title'])); ?>
               </h2>
               <p class="text-[#3A3A3A] text-sm leading-relaxed mb-8">
-                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_form_desc') ?: 'Please complete the form below. Our corporate relations team will route your inquiry to the appropriate medical or commercial specialist.')); ?>
+                <?php echo wp_kses_post(pll__($meta('_alsalam_contact_form_desc') ?: $c_defaults['form_desc'])); ?>
               </p>
               
               <!-- Contact Form -->
+              <div id="contact-form-feedback" role="status" aria-live="polite" class="hidden mb-6 rounded-2xl px-5 py-4 text-sm font-medium border"></div>
               <form action="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" method="POST" class="space-y-6" id="contact-form">
                 <?php wp_nonce_field('alsalam_contact_submit', 'nonce'); ?>
                 <input type="hidden" name="action" value="alsalam_submit_contact">
+                <input type="hidden" name="lang" value="<?php echo esc_attr(function_exists('pll_current_language') ? pll_current_language() : ''); ?>">
+                <div class="sr-only" aria-hidden="true">
+                  <label for="contact_hp_website">Website Verification</label>
+                  <input type="text" id="contact_hp_website" name="alsalam_hp_website" tabindex="-1" autocomplete="off" value="">
+                </div>
                 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <!-- Name Input -->
@@ -261,9 +267,7 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
                   type="submit" 
                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark active:bg-primary text-white text-sm font-semibold px-8 py-4 rounded-full shadow-lg shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 shrink-0">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
-                  </svg>
+                  <?php echo alsalam_render_facility_icon('plain', 'w-4 h-4 shrink-0 rtl:-scale-x-100'); ?>
                   <span><?php echo esc_html(pll__('Send Message')); ?></span>
                 </button>
               </form>
@@ -271,70 +275,90 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
           </div>
 
           <!-- Column 2: Styled Map / Graphic (5 cols on desktop) -->
-          <div class="lg:col-span-5 relative w-full rounded-[30px] overflow-hidden shadow-xl min-h-[350px] lg:min-h-full group">
-            <!-- Simulated Premium Dark Interactive Map background -->
-            <div class="absolute inset-0 bg-[#041424] flex flex-col justify-between p-8 z-10">
+          <?php $map_embed_url = $meta('_alsalam_contact_map_embed_url') ?: $c_defaults['map_embed_url']; ?>
+          <div class="lg:col-span-5 relative w-full rounded-[30px] overflow-hidden isolate shadow-xl min-h-[380px] lg:min-h-full bg-background-dark flex flex-col justify-between">
+            <!-- Dark Styled Map Card (default view, zero iframe compositing artifacts) -->
+            <div class="relative flex-1 flex flex-col justify-between p-8 z-10 min-h-[380px]">
               <!-- Grid background effect -->
-              <div class="absolute inset-0 bg-[linear-gradient(to_right,#082032_1px,transparent_1px),linear-gradient(to_bottom,#082032_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-30 pointer-events-none"></div>
-              
-              <!-- Floating Map Marker overlay with glowing pulses -->
-              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-20">
-                <div class="relative flex items-center justify-center w-12 h-12">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-8 w-8 bg-primary-light flex items-center justify-center text-white font-bold">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                    </svg>
-                  </span>
-                </div>
-                <div class="mt-2 bg-[#071D2C]/90 backdrop-blur-md border border-white/10 rounded-xl p-3 shadow-2xl text-center">
-                  <p class="text-xs font-bold text-white font-heading">AL-SALAM Plant</p>
-                  <p class="text-[10px] text-primary-light font-medium mt-0.5">Baghdad, Iraq</p>
-                </div>
-              </div>
+              <div class="absolute inset-0 bg-[linear-gradient(to_right,#082032_1px,transparent_1px),linear-gradient(to_bottom,#082032_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-40 pointer-events-none"></div>
 
               <!-- Top Content: Badge & Title -->
               <div class="relative z-20">
                 <span class="inline-block rounded-full bg-white/10 border border-white/10 px-3.5 py-1 text-[11px] font-bold tracking-wider text-primary-light uppercase font-sans mb-3">
-                  <?php echo wp_kses_post(pll__($meta('_alsalam_contact_map_badge') ?: 'Interactive Center')); ?>
+                  <?php echo wp_kses_post(pll__($meta('_alsalam_contact_map_badge') ?: $c_defaults['map_badge'])); ?>
                 </span>
-                <h3 class="text-xl font-bold font-heading text-white">
-                  <?php echo wp_kses_post(pll__($meta('_alsalam_contact_map_title') ?: 'Clinical Logistics')); ?>
-                </h3>
-                <p class="text-white/60 text-xs mt-1">
-                  <?php echo wp_kses_post(pll__($meta('_alsalam_contact_map_desc') ?: 'Direct shipping corridors connecting to critical hospital supply lines.')); ?>
+                <h2 class="text-xl font-bold font-heading text-white">
+                  <?php echo wp_kses_post(pll__($meta('_alsalam_contact_map_title') ?: $c_defaults['map_title'])); ?>
+                </h2>
+                <p class="text-white/70 text-xs mt-1 leading-relaxed">
+                  <?php echo wp_kses_post(pll__($meta('_alsalam_contact_map_desc') ?: $c_defaults['map_desc'])); ?>
                 </p>
               </div>
 
+              <!-- Center Map Marker with pulsing ring + Click-to-Load Interactive Map button -->
+              <div class="relative z-20 my-8 flex flex-col items-center">
+                <div class="relative flex items-center justify-center w-12 h-12">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-9 w-9 bg-primary-light flex items-center justify-center text-[#071D2C] shadow-lg">
+                    <?php echo alsalam_render_facility_icon('map-point', 'w-5 h-5'); ?>
+                  </span>
+                </div>
+                <div class="mt-3 bg-[#071D2C]/90 backdrop-blur-md border border-white/10 rounded-xl px-4 py-3 shadow-2xl text-center">
+                  <p class="text-xs font-bold text-white font-heading"><?php echo esc_html(pll__($meta('_alsalam_contact_map_pin_title') ?: $c_defaults['map_pin_title'])); ?></p>
+                  <p class="text-[11px] text-primary-light font-medium mt-0.5"><?php echo esc_html(pll__($meta('_alsalam_contact_map_pin_sub') ?: $c_defaults['map_pin_sub'])); ?></p>
+                </div>
+                <?php if (!empty($map_embed_url)) : ?>
+                <button
+                  type="button"
+                  id="contact-map-open-btn"
+                  data-map-src="<?php echo esc_url($map_embed_url); ?>"
+                  class="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-primary border border-white/20 hover:border-primary px-5 py-2 text-xs font-semibold text-white transition-colors duration-200 cursor-pointer"
+                >
+                  <?php echo alsalam_render_facility_icon('map-point', 'w-3.5 h-3.5 shrink-0'); ?>
+                  <span><?php echo esc_html(pll__('Open in Maps')); ?></span>
+                </button>
+                <?php endif; ?>
+              </div>
+
               <!-- Bottom Content: Coordinates & details -->
-              <div class="relative z-20 flex justify-between items-end border-t border-white/10 pt-6">
+              <div class="relative z-20 flex justify-between items-end gap-4 border-t border-white/10 pt-5">
                 <div>
-                  <p class="text-[10px] font-bold text-white/40 uppercase tracking-widest">
-                    <?php echo wp_kses_post(pll__($meta('_alsalam_contact_map_coords') ?: 'Co-ordinates')); ?>
+                  <p class="text-[10px] font-bold text-white/50 uppercase tracking-widest">
+                    <?php echo wp_kses_post(pll__($meta('_alsalam_contact_map_coords') ?: $c_defaults['map_coords'])); ?>
                   </p>
-                  <p class="text-xs font-semibold text-white/90 font-sans mt-0.5">33.3152° N, 44.3661° E</p>
+                  <p dir="ltr" class="text-xs font-semibold text-white/90 font-sans mt-0.5 text-start"><?php echo esc_html($meta('_alsalam_contact_map_coords_val') ?: $c_defaults['map_coords_val']); ?></p>
                 </div>
                 <div class="text-end">
-                  <p class="text-[10px] font-bold text-white/40 uppercase tracking-widest font-sans">
-                    <?php echo wp_kses_post(pll__($meta('_alsalam_contact_map_gmp') ?: 'GMP Zone')); ?>
+                  <p class="text-[10px] font-bold text-white/50 uppercase tracking-widest font-sans">
+                    <?php echo wp_kses_post(pll__($meta('_alsalam_contact_map_gmp') ?: $c_defaults['map_gmp'])); ?>
                   </p>
                   <p class="text-xs font-semibold text-primary-light font-sans mt-0.5">
-                    <?php echo wp_kses_post(pll__($meta('_alsalam_contact_map_classa') ?: 'Class A Certified')); ?>
+                    <?php echo wp_kses_post(pll__($meta('_alsalam_contact_map_classa') ?: $c_defaults['map_classa'])); ?>
                   </p>
                 </div>
               </div>
             </div>
 
-            <!-- Real Google Maps iFrame overlay with low opacity hover to let the user see map -->
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d106675.05929845001!2d44.35246736460627!3d33.312959828859944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15578028a15f0553%3A0xf581628d022b7a8d!2sBaghdad%2C%20Iraq!5e0!3m2!1sen!2sus!4v1718471289123!5m2!1sen!2sus" 
-              class="absolute inset-0 w-full h-full border-0 opacity-0 hover:opacity-100 focus:opacity-100 transition-opacity duration-500 z-30 filter grayscale invert contrast-125" 
-              allowfullscreen="" 
-              loading="lazy" 
-              referrerpolicy="no-referrer-when-downgrade"
-              title="AL-SALAM Plant Map"
-            ></iframe>
+            <!-- Click-to-load clean Google Maps overlay (no invert filter compositing bug) -->
+            <div id="contact-map-frame-wrap" class="hidden absolute inset-0 z-30 bg-slate-900 rounded-[30px] overflow-hidden">
+              <button
+                type="button"
+                id="contact-map-close-btn"
+                aria-label="<?php echo esc_attr(pll__('Close')); ?>"
+                class="absolute top-4 end-4 z-40 w-9 h-9 rounded-full bg-background-dark/90 hover:bg-primary text-white border border-white/20 flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+              >
+                <span aria-hidden="true" class="text-lg leading-none">×</span>
+              </button>
+              <iframe
+                id="contact-map-iframe"
+                src=""
+                class="w-full h-full border-0 block"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="AL-SALAM Plant Map"
+              ></iframe>
+            </div>
           </div>
 
         </div>
@@ -343,34 +367,107 @@ $show_hero = $meta('_alsalam_show_hero') !== '0';
 
   </main>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const form = document.getElementById('contact-form');
-      if (form) {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const submitBtn = form.querySelector('button[type="submit"]');
-          if (submitBtn) submitBtn.disabled = true;
+  <script data-no-optimize="1">
+    (function() {
+      function initContactForm() {
+        var form = document.getElementById('contact-form');
+        var feedback = document.getElementById('contact-form-feedback');
+        if (!form || form.dataset.bound === '1') return;
+        form.dataset.bound = '1';
 
-          const formData = new FormData(form);
-          fetch('<?php echo esc_url(admin_url('admin-ajax.php')); ?>', {
+        var defaultSuccess = '<?php echo esc_js(pll__('Thank you! Your message has been sent successfully to the AL-SALAM relations team.')); ?>';
+        var defaultError = '<?php echo esc_js(pll__('Something went wrong. Please try again.')); ?>';
+        var unexpectedError = '<?php echo esc_js(pll__('An unexpected error occurred. Please try again.')); ?>';
+        var sendingLabel = '<?php echo esc_js(pll__('Sending...')); ?>';
+        var ajaxUrl = '<?php echo esc_url(admin_url('admin-ajax.php')); ?>';
+
+        function showContactFeedback(message, isError) {
+          if (!feedback) return;
+          feedback.textContent = message;
+          feedback.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'text-red-700', 'bg-teal-50', 'border-teal-200', 'text-teal-800');
+          feedback.classList.add(isError ? 'bg-red-50' : 'bg-teal-50', isError ? 'border-red-200' : 'border-teal-200', isError ? 'text-red-700' : 'text-teal-800');
+          feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (feedback) feedback.classList.add('hidden');
+          var submitBtn = form.querySelector('button[type="submit"]');
+          var btnSpan = submitBtn ? submitBtn.querySelector('span') : null;
+          var origText = btnSpan ? btnSpan.textContent : '';
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-70', 'cursor-wait');
+          }
+          if (btnSpan) btnSpan.textContent = sendingLabel;
+
+          var formData = new FormData(form);
+          fetch(ajaxUrl, {
             method: 'POST',
+            credentials: 'same-origin',
             body: formData
           })
-          .then(res => res.json())
-          .then(data => {
-            if (data.success) {
-              alert(data.data.message || '<?php echo esc_js(__('Thank you! Your message has been sent successfully to the AL-SALAM relations team.', 'alsalam')); ?>');
+          .then(function(res) { return res.text(); })
+          .then(function(rawText) {
+            var data = null;
+            try {
+              data = JSON.parse(rawText);
+            } catch (err) {
+              showContactFeedback(unexpectedError, true);
+              return;
+            }
+            if (data && data.success) {
               form.reset();
+              showContactFeedback((data.data && data.data.message) ? data.data.message : defaultSuccess, false);
             } else {
-              alert(data.data.message || 'Error sending message.');
+              showContactFeedback((data && data.data && data.data.message) ? data.data.message : defaultError, true);
             }
           })
-          .catch(() => alert('Connection error.'))
-          .finally(() => { if (submitBtn) submitBtn.disabled = false; });
+          .catch(function() {
+            showContactFeedback(unexpectedError, true);
+          })
+          .finally(function() {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove('opacity-70', 'cursor-wait');
+            }
+            if (btnSpan) btnSpan.textContent = origText;
+          });
         });
       }
-    });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initContactForm);
+      } else {
+        initContactForm();
+      }
+
+      // Click-to-load interactive map overlay
+      function initContactMap() {
+        var openBtn = document.getElementById('contact-map-open-btn');
+        var closeBtn = document.getElementById('contact-map-close-btn');
+        var wrap = document.getElementById('contact-map-frame-wrap');
+        var iframe = document.getElementById('contact-map-iframe');
+        if (!openBtn || !wrap || !iframe) return;
+        openBtn.addEventListener('click', function() {
+          var src = openBtn.getAttribute('data-map-src');
+          if (src && !iframe.getAttribute('src')) {
+            iframe.setAttribute('src', src);
+          }
+          wrap.classList.remove('hidden');
+        });
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function() {
+            wrap.classList.add('hidden');
+          });
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initContactMap);
+      } else {
+        initContactMap();
+      }
+    })();
   </script>
 
 <?php get_footer(); ?>

@@ -17,7 +17,7 @@ while (have_posts()) : the_post();
 ?>
 
 <!-- Main Content Layout -->
-<main class="flex-grow">
+<main id="main-content" class="flex-grow">
   
   <!-- SUBPAGE HERO / BANNER -->
   <section class="relative bg-[#041424] min-h-[400px] flex flex-col justify-end pb-16 overflow-hidden">
@@ -26,18 +26,19 @@ while (have_posts()) : the_post();
     <div class="absolute inset-0 z-[2] bg-primary/10 backdrop-blur-sm"></div>
 
     <!-- Layer 2 -->
-    <img src="<?php echo esc_url(alsalam_img('top-right-bg.png')); ?>" alt="" class="absolute top-0 end-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" role="presentation">
-    <img src="<?php echo esc_url(alsalam_img('bottom-left.png')); ?>" alt="" class="absolute bottom-0 start-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" role="presentation">
+    <?php $sp_deco_tr = alsalam_img('top-right-bg.png'); $sp_deco_bl = alsalam_img('bottom-left.png'); ?>
+    <img src="<?php echo esc_url($sp_deco_tr); ?>" <?php echo alsalam_img_dim_attrs($sp_deco_tr); ?> decoding="async" alt="" class="absolute top-0 end-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" role="presentation">
+    <img src="<?php echo esc_url($sp_deco_bl); ?>" <?php echo alsalam_img_dim_attrs($sp_deco_bl); ?> decoding="async" alt="" class="absolute bottom-0 start-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" role="presentation">
 
     <!-- Hero Content -->
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center pt-36">
       <!-- Breadcrumbs -->
-      <nav class="flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-white/50 tracking-wider uppercase font-sans">
+      <nav aria-label="<?php echo esc_attr(pll__('Breadcrumb')); ?>" class="flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-white/50 tracking-wider uppercase font-sans">
         <a href="<?php echo esc_url(home_url('/')); ?>" class="hover:text-primary-light transition-colors duration-200"><?php echo esc_html(pll__('Home')); ?></a>
-        <span class="text-white/30 font-light">/</span>
-        <a href="<?php echo esc_url(get_post_type_archive_link('alsalam_product') ?: home_url('/products')); ?>" class="hover:text-primary-light transition-colors duration-200"><?php echo esc_html(pll__('Products')); ?></a>
-        <span class="text-white/30 font-light">/</span>
-        <span class="text-white/85"><?php the_title(); ?></span>
+        <span class="text-white/30 font-light" aria-hidden="true">/</span>
+        <a href="<?php echo esc_url(alsalam_page_url('products')); ?>" class="hover:text-primary-light transition-colors duration-200"><?php echo esc_html(pll__('Products')); ?></a>
+        <span class="text-white/30 font-light" aria-hidden="true">/</span>
+        <span class="text-white/85" aria-current="page"><?php the_title(); ?></span>
       </nav>
       
       <!-- Title -->
@@ -73,19 +74,17 @@ while (have_posts()) : the_post();
             <?php if (has_post_thumbnail()): ?>
               <?php the_post_thumbnail('large', ['class' => 'w-full h-auto max-h-[460px] object-contain rounded-[2rem] transition-transform duration-500 group-hover:scale-105']); ?>
             <?php else: ?>
-              <img src="<?php echo esc_url(alsalam_img('news1.jpg')); ?>" alt="<?php the_title_attribute(); ?>" class="w-full h-auto max-h-[460px] object-contain rounded-[2rem] transition-transform duration-500 group-hover:scale-105" />
+              <img src="<?php echo esc_url(alsalam_get_post_image_url(get_the_ID(), 'large', 'product.png')); ?>" alt="<?php the_title_attribute(); ?>" class="w-full h-auto max-h-[460px] object-contain rounded-[2rem] transition-transform duration-500 group-hover:scale-105" />
             <?php endif; ?>
           </div>
           
           <!-- Quality badging -->
           <div class="bg-[#F4F7FE] rounded-[30px] p-6 border border-slate-100 flex items-center gap-4 text-start">
             <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+              <?php echo alsalam_render_facility_icon('verified-check', 'w-6 h-6'); ?>
             </div>
             <div>
-              <h4 class="font-bold font-heading text-[#071D2C] text-sm"><?php echo esc_html(pll__('European Standards Approved')); ?></h4>
+              <h2 class="font-bold font-heading text-[#071D2C] text-sm"><?php echo esc_html(pll__('European Standards Approved')); ?></h2>
               <p class="text-xs text-slate-500 mt-0.5"><?php echo esc_html(pll__('Tested & validation-indexed for therapeutic hospital networks.')); ?></p>
             </div>
           </div>
@@ -141,9 +140,7 @@ while (have_posts()) : the_post();
               href="<?php echo esc_url(add_query_arg('product', urlencode(get_the_title()), alsalam_page_url('inquiry'))); ?>" 
               class="inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-primary-dark text-white text-sm font-semibold px-8 py-4 rounded-full shadow-lg shadow-primary/20 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 shrink-0">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+              <?php echo alsalam_render_facility_icon('verified-check', 'w-5 h-5 shrink-0'); ?>
               <span><?php echo esc_html(pll__('Request Commercial Inquiry')); ?></span>
             </a>
           </div>
@@ -185,7 +182,7 @@ while (have_posts()) : the_post();
               <?php if (has_post_thumbnail()): ?>
                 <?php the_post_thumbnail('medium', ['class' => 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105']); ?>
               <?php else: ?>
-                <img src="<?php echo esc_url(alsalam_img('news1.jpg')); ?>" alt="<?php the_title_attribute(); ?>" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <img src="<?php echo esc_url(alsalam_get_post_image_url(get_the_ID(), 'medium', 'product.png')); ?>" alt="<?php the_title_attribute(); ?>" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
               <?php endif; ?>
             </div>
             <div class="text-start">

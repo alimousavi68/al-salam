@@ -7,6 +7,17 @@
 
 defined('ABSPATH') || exit;
 
+if (get_theme_mod('_alsalam_gallery_enable', '1') !== '1') return;
+
+$gallery_badge    = get_theme_mod('_alsalam_gallery_badge', 'AL-SALAM');
+$gallery_title    = get_theme_mod('_alsalam_gallery_title', 'Company Gallery');
+$gallery_btn_text = get_theme_mod('_alsalam_gallery_btn_text', 'View All');
+$gallery_btn_raw  = get_theme_mod('_alsalam_gallery_btn_link', '/gallery/');
+$gallery_btn_url  = !empty($gallery_btn_raw) ? alsalam_localize_url($gallery_btn_raw) : alsalam_page_url('gallery');
+if (strpos($gallery_btn_url, 'gallery-item') !== false) {
+    $gallery_btn_url = alsalam_page_url('gallery');
+}
+
 $args = [
     'post_type'      => 'alsalam_gallery',
     'posts_per_page' => 10,
@@ -30,11 +41,11 @@ $gallery_query = new WP_Query($args);
 
     <div class="flex flex-col sm:flex-row justify-between items-center sm:items-end mb-8 sm:mb-16 gap-4 relative z-10 gsap-fade-up text-center sm:text-start">
       <div class="space-y-2 w-full text-center sm:text-start">
-        <span class="text-teal-500 text-xl md:text-2xl font-bold tracking-wider block font-heading uppercase"><?php echo esc_html(pll__('AL-SALAM')); ?></span>
-        <h2 class="text-white text-3xl md:text-5xl font-extrabold tracking-tight font-heading"><?php echo esc_html(pll__('Company Gallery')); ?></h2>
+        <span class="text-teal-500 text-xl md:text-2xl font-bold tracking-wider block font-heading uppercase"><?php echo esc_html(pll__($gallery_badge)); ?></span>
+        <h2 class="text-white text-3xl md:text-5xl font-extrabold tracking-tight font-heading"><?php echo wp_kses_post(pll__($gallery_title)); ?></h2>
       </div>
-      <a href="<?php echo esc_url(get_post_type_archive_link('alsalam_gallery') ?: home_url('/gallery')); ?>" class="hidden sm:flex bg-teal-500 hover:bg-teal-600 active:scale-95 text-white font-semibold px-7 py-3 rounded-full items-center gap-2.5 transition-all duration-300 shadow-lg shadow-teal-500/20 group shrink-0">
-        <span><?php echo esc_html(pll__('All Photos')); ?></span>
+      <a href="<?php echo esc_url($gallery_btn_url); ?>" class="hidden sm:flex bg-teal-500 hover:bg-teal-600 active:scale-95 text-white font-semibold px-7 py-3 rounded-full items-center gap-2.5 transition-all duration-300 shadow-lg shadow-teal-500/20 group shrink-0">
+        <span><?php echo esc_html(pll__($gallery_btn_text)); ?></span>
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transform transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:-scale-x-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
         </svg>
@@ -42,37 +53,36 @@ $gallery_query = new WP_Query($args);
     </div>
 
     <div class="relative w-full pb-8 gsap-fade-up">
-
-      <div class="gallery-nav-btn gallery-prev hidden sm:flex" id="gallery-prev" role="button" aria-label="<?php esc_attr_e('Previous slide', 'alsalam'); ?>">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <?php if ($gallery_query->have_posts()): ?>
+      <button type="button" class="gallery-nav-btn gallery-prev hidden sm:flex" id="gallery-prev" aria-label="<?php echo esc_attr(pll__('Previous slide')); ?>">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 transform rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
-      </div>
+      </button>
 
-      <div class="gallery-nav-btn gallery-next hidden sm:flex" id="gallery-next" role="button" aria-label="<?php esc_attr_e('Next slide', 'alsalam'); ?>">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <button type="button" class="gallery-nav-btn gallery-next hidden sm:flex" id="gallery-next" aria-label="<?php echo esc_attr(pll__('Next slide')); ?>">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 transform rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
         </svg>
-      </div>
+      </button>
 
       <!-- Mobile: horizontal scroll, sm+: accordion -->
       <div id="gallery-accordion" class="flex w-full h-[260px] sm:h-[340px] lg:h-[420px] gap-[10px] sm:gap-[20px] overflow-x-auto sm:overflow-hidden scroll-smooth snap-x snap-mandatory sm:snap-none"
            style="scrollbar-width: none; -ms-overflow-style: none;">
 
         <?php 
-        if ($gallery_query->have_posts()): 
             while ($gallery_query->have_posts()): $gallery_query->the_post();
                 $media_type = get_post_meta(get_the_ID(), '_alsalam_gallery_media_type', true) ?: 'image';
                 $isPlay = ($media_type === 'video');
                 $g_cats = get_the_terms(get_the_ID(), 'gallery_cat');
-                $g_cat_name = !empty($g_cats) && !is_wp_error($g_cats) ? $g_cats[0]->name : __('Facility', 'alsalam');
+                $g_cat_name = !empty($g_cats) && !is_wp_error($g_cats) ? $g_cats[0]->name : 'Facility';
                 $g_cat_name = pll__($g_cat_name);
-                $image_url = has_post_thumbnail() ? get_the_post_thumbnail_url(get_the_ID(), 'large') : alsalam_img('gallery/p1.webp');
+                $image_url = alsalam_get_post_image_url(get_the_ID(), 'large', 'gallery/p1.webp');
         ?>
         <a href="<?php the_permalink(); ?>" class="gallery-item block group">
-          <img src="<?php echo esc_url($image_url); ?>" alt="<?php the_title_attribute(); ?>" loading="lazy" />
-          <div class="gallery-play-wrapper">
-            <div class="gallery-play-btn group-hover:scale-110 group-hover:bg-teal-500/50 transition-all duration-300" role="button" aria-label="<?php echo $isPlay ? esc_attr__('Play video', 'alsalam') : esc_attr__('View gallery', 'alsalam'); ?>">
+          <img src="<?php echo esc_url($image_url); ?>" <?php echo alsalam_img_dim_attrs($image_url); ?> alt="<?php the_title_attribute(); ?>" loading="lazy" decoding="async" />
+          <div class="gallery-play-wrapper" aria-hidden="true">
+            <div class="gallery-play-btn group-hover:scale-110 group-hover:bg-teal-500/50 transition-all duration-300">
               <?php if ($isPlay): ?>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="26" height="26">
                   <path d="M8 5v14l11-7z"/>
@@ -94,15 +104,20 @@ $gallery_query = new WP_Query($args);
         <?php 
             endwhile;
             wp_reset_postdata();
-        endif; 
         ?>
 
       </div>
+      <?php else : ?>
+      <div class="rounded-[24px] border border-white/15 bg-white/5 backdrop-blur-sm p-8 sm:p-12 text-center">
+        <p class="text-white text-base sm:text-lg font-heading font-semibold mb-2"><?php echo esc_html(pll__('No gallery items have been published yet.')); ?></p>
+        <p class="text-white/70 text-sm"><?php echo esc_html(pll__('Visual documentation of our cleanrooms and sterile facilities will appear here once published.')); ?></p>
+      </div>
+      <?php endif; ?>
 
-      <!-- Mobile-only "All Photos" button displayed directly below slider -->
+      <!-- Mobile-only button displayed directly below slider -->
       <div class="flex justify-center mt-6 sm:hidden relative z-10">
-        <a href="<?php echo esc_url(get_post_type_archive_link('alsalam_gallery') ?: home_url('/gallery')); ?>" class="bg-teal-500 hover:bg-teal-600 active:scale-95 text-white font-semibold px-7 py-3 rounded-full flex items-center gap-2.5 transition-all duration-300 shadow-lg shadow-teal-500/20 group">
-          <span><?php echo esc_html(pll__('All Photos')); ?></span>
+        <a href="<?php echo esc_url($gallery_btn_url); ?>" class="bg-teal-500 hover:bg-teal-600 active:scale-95 text-white font-semibold px-7 py-3 rounded-full flex items-center gap-2.5 transition-all duration-300 shadow-lg shadow-teal-500/20 group">
+          <span><?php echo esc_html(pll__($gallery_btn_text)); ?></span>
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transform transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:-scale-x-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>

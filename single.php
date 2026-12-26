@@ -16,7 +16,7 @@ while (have_posts()) : the_post();
 ?>
 
 <!-- Main Content Layout -->
-<main class="flex-grow">
+<main id="main-content" class="flex-grow">
   
   <!-- SUBPAGE HERO / BANNER -->
   <section class="relative bg-[#041424] min-h-[400px] flex flex-col justify-end pb-16 overflow-hidden">
@@ -25,14 +25,15 @@ while (have_posts()) : the_post();
     <div class="absolute inset-0 z-[2] bg-primary/10 backdrop-blur-sm"></div>
 
     <!-- Layer 2: Decoration PNG Images matching homepage hero -->
+    <?php $sg_deco_tr = alsalam_img('top-right-bg.png'); $sg_deco_bl = alsalam_img('bottom-left.png'); ?>
     <img 
-      src="<?php echo esc_url(alsalam_img('top-right-bg.png')); ?>" 
+      src="<?php echo esc_url($sg_deco_tr); ?>" <?php echo alsalam_img_dim_attrs($sg_deco_tr); ?> decoding="async"
       alt="" 
       class="absolute top-0 end-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" 
       role="presentation"
     >
     <img 
-      src="<?php echo esc_url(alsalam_img('bottom-left.png')); ?>" 
+      src="<?php echo esc_url($sg_deco_bl); ?>" <?php echo alsalam_img_dim_attrs($sg_deco_bl); ?> decoding="async"
       alt="" 
       class="absolute bottom-0 start-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" 
       role="presentation"
@@ -41,12 +42,12 @@ while (have_posts()) : the_post();
     <!-- Hero Banner Content -->
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center pt-36">
       <!-- Breadcrumbs -->
-      <nav class="flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-white/50 tracking-wider uppercase font-sans">
+      <nav aria-label="<?php echo esc_attr(pll__('Breadcrumb')); ?>" class="flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-white/50 tracking-wider uppercase font-sans">
         <a href="<?php echo esc_url(home_url('/')); ?>" class="hover:text-primary-light transition-colors duration-200"><?php echo esc_html(pll__('Home')); ?></a>
-        <span class="text-white/30 font-light">/</span>
+        <span class="text-white/30 font-light" aria-hidden="true">/</span>
         <a href="<?php echo esc_url(get_post_type_archive_link('post') ?: home_url('/news')); ?>" class="hover:text-primary-light transition-colors duration-200"><?php echo esc_html(pll__('News & Events')); ?></a>
-        <span class="text-white/30 font-light">/</span>
-        <span class="text-white/85"><?php echo esc_html(pll__('Article Details')); ?></span>
+        <span class="text-white/30 font-light" aria-hidden="true">/</span>
+        <span class="text-white/85" aria-current="page"><?php echo esc_html(pll__('Article Details')); ?></span>
       </nav>
       
       <!-- Title -->

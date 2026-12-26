@@ -13,13 +13,13 @@ $cat_title = single_term_title('', false);
 $hero_title_format = pll__('Category: <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-light to-teal-300">%s</span>');
 $hero_title = sprintf($hero_title_format, esc_html($cat_title));
 
-$hero_subtitle = get_the_archive_description() ?: __('Explore articles and updates registered under this category.', 'alsalam');
-$categories    = get_categories(['hide_empty' => false]);
+$hero_subtitle = get_the_archive_description() ?: pll__('Explore articles and updates registered under this category.');
+$categories    = get_categories(['hide_empty' => true]);
 $current_cat   = get_queried_object_id();
 ?>
 
 <!-- Main Content Layout -->
-<main class="flex-grow">
+<main id="main-content" class="flex-grow">
   
   <!-- SUBPAGE HERO / BANNER -->
   <section class="relative bg-[#041424] min-h-[400px] flex flex-col justify-end pb-16 overflow-hidden">
@@ -28,14 +28,15 @@ $current_cat   = get_queried_object_id();
     <div class="absolute inset-0 z-[2] bg-primary/10 backdrop-blur-sm"></div>
 
     <!-- Layer 2: Decoration PNG Images matching homepage hero -->
+    <?php $ar_deco_tr = alsalam_img('top-right-bg.png'); $ar_deco_bl = alsalam_img('bottom-left.png'); ?>
     <img 
-      src="<?php echo esc_url(alsalam_img('top-right-bg.png')); ?>" 
+      src="<?php echo esc_url($ar_deco_tr); ?>" <?php echo alsalam_img_dim_attrs($ar_deco_tr); ?> decoding="async"
       alt="" 
       class="absolute top-0 end-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" 
       role="presentation"
     >
     <img 
-      src="<?php echo esc_url(alsalam_img('bottom-left.png')); ?>" 
+      src="<?php echo esc_url($ar_deco_bl); ?>" <?php echo alsalam_img_dim_attrs($ar_deco_bl); ?> decoding="async"
       alt="" 
       class="absolute bottom-0 start-0 w-auto h-auto max-w-[65%] lg:max-w-[50%] object-contain pointer-events-none z-[3]" 
       role="presentation"
@@ -44,12 +45,12 @@ $current_cat   = get_queried_object_id();
     <!-- Hero Banner Content -->
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center pt-36">
       <!-- Breadcrumbs -->
-      <nav class="flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-white/50 tracking-wider uppercase font-sans">
+      <nav aria-label="<?php echo esc_attr(pll__('Breadcrumb')); ?>" class="flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-white/50 tracking-wider uppercase font-sans">
         <a href="<?php echo esc_url(home_url('/')); ?>" class="hover:text-primary-light transition-colors duration-200"><?php echo esc_html(pll__('Home')); ?></a>
-        <span class="text-white/30 font-light">/</span>
-        <a href="<?php echo esc_url(home_url('/news')); ?>" class="hover:text-primary-light transition-colors duration-200"><?php echo esc_html(pll__('News & Events')); ?></a>
-        <span class="text-white/30 font-light">/</span>
-        <span class="text-white/85"><?php echo esc_html(pll__($cat_title)); ?></span>
+        <span class="text-white/30 font-light" aria-hidden="true">/</span>
+        <a href="<?php echo esc_url(get_post_type_archive_link('post') ?: home_url('/news')); ?>" class="hover:text-primary-light transition-colors duration-200"><?php echo esc_html(pll__('News & Events')); ?></a>
+        <span class="text-white/30 font-light" aria-hidden="true">/</span>
+        <span class="text-white/85" aria-current="page"><?php echo esc_html(pll__($cat_title)); ?></span>
       </nav>
       
       <!-- Title -->
@@ -110,9 +111,9 @@ $current_cat   = get_queried_object_id();
           </div>
 
           <!-- Typography & Content -->
-          <h3 class="text-xl font-bold text-slate-900 mb-2 leading-tight tracking-tight font-heading">
+          <h2 class="text-xl font-bold text-slate-900 mb-2 leading-tight tracking-tight font-heading">
             <a href="<?php the_permalink(); ?>" class="hover:text-primary transition-colors"><?php the_title(); ?></a>
-          </h3>
+          </h2>
           <p class="text-sm text-slate-500 mb-6 line-clamp-2 leading-relaxed">
             <?php echo wp_trim_words(get_the_excerpt(), 18, '...'); ?>
           </p>

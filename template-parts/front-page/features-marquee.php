@@ -13,9 +13,8 @@ defined('ABSPATH') || exit;
         <div class="w-full max-w-7xl px-4 overflow-hidden">
             <div class="flex w-full group">
             <?php
-            $current_lang = function_exists('pll_current_language') ? pll_current_language() : (is_rtl() ? 'ar' : 'en');
-            $suffix       = ($current_lang === 'ar') ? '_ar' : '';
-            $pills_json   = get_theme_mod('_alsalam_marquee_items' . $suffix) ?: get_theme_mod('_alsalam_marquee_items');
+            $suffix     = alsalam_get_lang_suffix();
+            $pills_json = ($suffix ? get_theme_mod('_alsalam_marquee_items' . $suffix) : '') ?: get_theme_mod('_alsalam_marquee_items');
             $pills        = json_decode($pills_json, true);
             
             if (!is_array($pills) || empty($pills)) {
@@ -36,7 +35,7 @@ defined('ABSPATH') || exit;
                     if (!empty($pill['icon'])) {
                         // Image URL
                         echo '<div class="w-10 h-10 rounded-full ' . (isset($pill['type']) && $pill['type'] === 'A' ? 'bg-white shadow-sm' : 'border border-white/20 bg-white/5') . ' flex items-center justify-center shrink-0 overflow-hidden p-2">';
-                        echo '<img src="' . esc_url($pill['icon']) . '" alt="" class="w-full h-full object-contain" loading="lazy" />';
+                        echo '<img src="' . esc_url(alsalam_fix_asset_url($pill['icon'])) . '" width="24" height="24" alt="" aria-hidden="true" class="w-full h-full object-contain" loading="lazy" decoding="async" />';
                         echo '</div>';
                     } elseif (!empty($pill['svg'])) {
                         // Inline SVG

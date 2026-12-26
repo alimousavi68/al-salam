@@ -17,17 +17,17 @@ $alsalam_includes = array(
     'includes/setup.php',
     'includes/enqueue.php',
     'includes/helpers.php',
+    'includes/facility-icons.php',
     'includes/navigation-walker.php',
     'includes/security.php',
     'includes/sidebars.php',
     'includes/customizer.php',
-    'includes/seeder.php',
+    'includes/capability-metaboxes.php',
     'includes/page-metaboxes.php',
     'includes/polylang-strings.php',
     'includes/inbox-system.php',
     'includes/post-types.php',
     'includes/cpt-metaboxes.php',
-    'includes/clean-and-seed.php',
 );
 
 foreach ($alsalam_includes as $file) {

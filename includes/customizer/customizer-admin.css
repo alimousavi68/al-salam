@@ -1,43 +1,80 @@
-/* Customizer UI Improvements */
+/* AL-SALAM Customizer Polished UI (LTR & RTL Safe) */
+
+/* Section spacing & visual separation */
+.customize-control-alsalam_toggle,
+.customize-control-alsalam_slider,
+.customize-control-alsalam_media,
+.customize-control-alsalam_link,
+.customize-control-alsalam_repeater {
+    margin-bottom: 14px;
+}
+
+.customize-control .customize-control-description {
+    color: #64748b;
+    font-size: 11.5px;
+    line-height: 1.45;
+    margin-top: 2px;
+}
+
+/* Toggle Switch (Horizontal Row) */
+.alsalam-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+.alsalam-toggle-text {
+    flex: 1;
+    min-width: 0;
+}
+.alsalam-toggle-text .customize-control-title {
+    margin-bottom: 0;
+    cursor: pointer;
+}
 .alsalam-toggle-wrapper {
     position: relative;
-    display: inline-block;
     width: 44px;
     height: 24px;
-    margin-top: 5px;
+    flex-shrink: 0;
 }
 .alsalam-toggle-input {
     opacity: 0;
     width: 0;
     height: 0;
+    position: absolute;
 }
 .alsalam-toggle-label {
     position: absolute;
+    inset: 0;
     cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #ccc;
-    transition: .4s;
-    border-radius: 24px;
+    background-color: #cbd5e1;
+    transition: background-color 0.25s ease;
+    border-radius: 9999px;
 }
-.alsalam-toggle-label:before {
+.alsalam-toggle-label::before {
     position: absolute;
     content: "";
     height: 18px;
     width: 18px;
-    left: 3px;
+    inset-inline-start: 3px;
     bottom: 3px;
-    background-color: white;
-    transition: .4s;
+    background-color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transition: transform 0.25s ease;
     border-radius: 50%;
 }
 .alsalam-toggle-input:checked + .alsalam-toggle-label {
     background-color: #239BA8;
 }
-.alsalam-toggle-input:checked + .alsalam-toggle-label:before {
+.alsalam-toggle-input:checked + .alsalam-toggle-label::before {
     transform: translateX(20px);
+}
+[dir="rtl"] .alsalam-toggle-input:checked + .alsalam-toggle-label::before {
+    transform: translateX(-20px);
 }
 
 /* Slider */
@@ -45,75 +82,438 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-top: 5px;
+    margin-top: 6px;
 }
 .alsalam-slider-range {
-    flex-grow: 1;
+    flex: 1;
+    accent-color: #239BA8;
+}
+.alsalam-slider-value-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 52px;
+    justify-content: center;
+    background: #041424;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+
+/* Checker / Dark / Light Preview Surfaces */
+.is-bg-checker {
+    background-color: #f8fafc;
+    background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+    background-size: 12px 12px;
+    background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+}
+.is-bg-dark {
+    background: #041424;
+    color: #ffffff;
+}
+.is-bg-light {
+    background: #ffffff;
+}
+
+/* Standalone Media Control */
+.alsalam-media-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 6px 0 8px;
+}
+.alsalam-media-card.is-empty {
+    border-style: dashed;
+}
+.alsalam-media-preview {
+    min-height: 92px;
+    max-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    overflow: hidden;
+}
+.alsalam-media-preview img {
+    max-width: 100%;
+    max-height: 130px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 4px;
+}
+.alsalam-media-preview video {
+    width: 100%;
+    max-height: 140px;
+    border-radius: 4px;
+    background: #000;
+}
+.alsalam-media-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #64748b;
+    font-size: 12px;
+    padding: 12px 0;
+}
+.is-bg-dark .alsalam-media-placeholder {
+    color: rgba(255, 255, 255, 0.72);
+}
+.alsalam-media-placeholder .dashicons {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    opacity: 0.75;
+}
+.alsalam-media-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 500;
+}
+.alsalam-media-meta .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: #239BA8;
+    flex-shrink: 0;
+}
+.alsalam-media-filename {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    direction: ltr;
+}
+.alsalam-media-actions,
+.alsalam-rep-media-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.alsalam-media-actions .button-link-delete,
+.alsalam-rep-media-actions .button-link-delete {
+    font-size: 12px;
+    color: #b32d2e;
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 2px 4px;
+}
+
+/* Link Control */
+.alsalam-link-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.alsalam-link-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+}
+.alsalam-link-badge.is-internal { background: #e6f7f8; color: #0f766e; }
+.alsalam-link-badge.is-external { background: #eff6ff; color: #1d4ed8; }
+.alsalam-link-badge.is-anchor   { background: #fef3c7; color: #92400e; }
+.alsalam-link-badge.is-protocol { background: #f3e8ff; color: #6b21a8; }
+.alsalam-link-badge.is-empty    { background: #f1f5f9; color: #64748b; }
+
+.alsalam-link-page-picker {
+    width: 100%;
+    margin: 5px 0 6px;
+}
+.alsalam-link-input {
+    width: 100%;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    text-align: left;
 }
 
 /* Repeater */
 .alsalam-repeater-control {
-    margin-top: 10px;
-    border-top: 1px solid #ddd;
-    padding-top: 10px;
+    margin-top: 8px;
+    border-top: 1px solid #dcdcde;
+    padding-top: 12px;
+}
+.alsalam-repeater-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+.alsalam-repeater-head .customize-control-title {
+    margin-bottom: 0;
+}
+.alsalam-repeater-count {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: #e2e8f0;
+    color: #334155;
+    flex-shrink: 0;
 }
 .alsalam-repeater-items {
-    margin-bottom: 10px;
+    margin: 8px 0 10px;
 }
 .alsalam-repeater-item {
-    background: #fff;
-    border: 1px solid #ddd;
-    margin-bottom: 10px;
-    border-radius: 4px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 .alsalam-repeater-item-header {
-    padding: 10px;
-    background: #f9f9f9;
-    border-bottom: 1px solid #ddd;
+    padding: 8px 10px;
+    background: #f8fafc;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    cursor: move;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease;
+}
+.alsalam-repeater-item-header:hover {
+    background: #f1f5f9;
+}
+.alsalam-repeater-item.is-open > .alsalam-repeater-item-header {
+    border-bottom: 1px solid #e2e8f0;
+    background: #f0fdfa;
+}
+.alsalam-drag-handle {
+    color: #94a3b8;
+    cursor: grab;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+.alsalam-drag-handle:active {
+    cursor: grabbing;
+}
+.alsalam-item-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    padding: 3px;
+}
+.alsalam-item-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.alsalam-item-thumb svg {
+    width: 16px;
+    height: 16px;
+}
+.alsalam-item-thumb.is-empty .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    opacity: 0.5;
 }
 .alsalam-repeater-item-header .item-title {
     font-weight: 600;
+    font-size: 12.5px;
+    color: #0f172a;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.alsalam-repeater-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
 }
 .alsalam-repeater-item-toggle,
 .alsalam-repeater-item-remove {
     background: none;
     border: none;
     cursor: pointer;
-    font-size: 16px;
-    color: #666;
+    padding: 3px;
+    line-height: 1;
+    border-radius: 4px;
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.alsalam-repeater-item-toggle .dashicons,
+.alsalam-repeater-item-remove .dashicons {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+}
+.alsalam-repeater-item-toggle:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+.alsalam-repeater-item.is-open > .alsalam-repeater-item-header .alsalam-repeater-item-toggle {
+    transform: rotate(180deg);
 }
 .alsalam-repeater-item-remove {
-    color: #dc3232;
+    color: #b32d2e;
+}
+.alsalam-repeater-item-remove:hover {
+    background: #fee2e2;
+    color: #991b1b;
 }
 .alsalam-repeater-item-content {
-    padding: 15px;
+    padding: 12px;
     display: none;
 }
 .alsalam-repeater-item-content.active {
     display: block;
 }
 .alsalam-repeater-field {
-    margin-bottom: 15px;
+    margin-bottom: 12px;
+}
+.alsalam-repeater-field:last-child {
+    margin-bottom: 0;
+}
+.alsalam-repeater-field .customize-control-title {
+    font-size: 12px;
+    margin-bottom: 4px;
 }
 .alsalam-repeater-field input[type="text"],
 .alsalam-repeater-field input[type="url"],
+.alsalam-repeater-field input[type="number"],
+.alsalam-repeater-field select,
 .alsalam-repeater-field textarea {
     width: 100%;
-    margin-top: 5px;
+    box-sizing: border-box;
 }
-.image-uploader {
-    margin-top: 5px;
+.alsalam-repeater-field input.alsalam-repeater-link {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    text-align: left;
+}
+
+/* Repeater Image Sub-Card */
+.alsalam-rep-media-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+.alsalam-rep-media-preview {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+.image-uploader.is-bg-dark .alsalam-rep-media-preview {
+    background: #041424;
+    color: #ffffff;
+}
+.image-uploader.is-bg-checker .alsalam-rep-media-preview {
+    background-color: #f8fafc;
+    background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+    background-size: 10px 10px;
+    background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+}
+.image-uploader.is-bg-light .alsalam-rep-media-preview {
+    background: #ffffff;
 }
 .image-preview {
     max-width: 100%;
+    max-height: 68px;
+    width: auto;
     height: auto;
-    max-height: 80px;
-    margin-bottom: 5px;
+    object-fit: contain;
     display: block;
-    background: #f1f1f1;
-    border: 1px solid #ddd;
+}
+.svg-preview {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+    border-radius: 9999px;
+    background: #239BA8;
+    color: #ffffff;
+}
+.svg-preview svg {
+    width: 20px;
+    height: 20px;
+}
+.alsalam-rep-placeholder {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #64748b;
+}
+.image-uploader.is-bg-dark .alsalam-rep-placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+.alsalam-rep-filename {
+    padding: 4px 8px;
+    font-size: 10.5px;
+    color: #475569;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    direction: ltr;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.alsalam-svg-code-wrap {
+    margin-top: 8px;
+}
+.alsalam-svg-code-input {
+    width: 100%;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    text-align: left;
+}
+.alsalam-repeater-add {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+}
+.alsalam-repeater-add .dashicons {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+    line-height: 15px;
 }

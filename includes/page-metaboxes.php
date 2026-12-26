@@ -117,6 +117,9 @@ function alsalam_page_settings_html($post) {
     } elseif ($template === 'page-join-us.php') {
         echo '<div class="alsalam-tab" data-target="tab-joinus"><span class="dashicons dashicons-groups" style="margin-right:5px; margin-top:2px;"></span> Careers & Culture</div>';
     }
+    if (function_exists('alsalam_render_capability_metabox_tabs')) {
+        alsalam_render_capability_metabox_tabs($template);
+    }
     echo '</div>'; // End tabs
 
     // Helper to get meta with default
@@ -141,14 +144,14 @@ function alsalam_page_settings_html($post) {
         echo '<div class="alsalam-form-row" style="background:#fff; border:1px solid #e2e8f0; padding:15px; border-radius:6px;">';
         alsalam_render_meta_input('Badge (Top small text)', '_alsalam_inquiry_step1_badge', $meta('_alsalam_inquiry_step1_badge', '1. Business Profile'));
         alsalam_render_meta_input('Title', '_alsalam_inquiry_step1_title', $meta('_alsalam_inquiry_step1_title', 'Commercial & Business Profile'));
-        alsalam_render_meta_textarea('Description', '_alsalam_inquiry_step1_desc', $meta('_alsalam_inquiry_step1_desc', 'Please provide credential details for clinical vetting and registration.'));
+        alsalam_render_meta_textarea('Description', '_alsalam_inquiry_step1_desc', $meta('_alsalam_inquiry_step1_desc', 'Please provide credential details for commercial and technical review.'));
         echo '</div>';
 
-        echo '<div class="alsalam-section-title"><span class="dashicons dashicons-clipboard"></span> Step 2: Clinical Inquiry Details</div>';
+        echo '<div class="alsalam-section-title"><span class="dashicons dashicons-clipboard"></span> Step 2: Scope &amp; Specifications</div>';
         echo '<div class="alsalam-form-row" style="background:#fff; border:1px solid #e2e8f0; padding:15px; border-radius:6px;">';
-        alsalam_render_meta_input('Badge (Top small text)', '_alsalam_inquiry_step2_badge', $meta('_alsalam_inquiry_step2_badge', '2. Clinical Inquiry'));
-        alsalam_render_meta_input('Title', '_alsalam_inquiry_step2_title', $meta('_alsalam_inquiry_step2_title', 'Clinical Inquiry Details'));
-        alsalam_render_meta_textarea('Description', '_alsalam_inquiry_step2_desc', $meta('_alsalam_inquiry_step2_desc', 'Specify your clinical requests, products of interest, and volume demands.'));
+        alsalam_render_meta_input('Badge (Top small text)', '_alsalam_inquiry_step2_badge', $meta('_alsalam_inquiry_step2_badge', '2. Scope & Specifications'));
+        alsalam_render_meta_input('Title', '_alsalam_inquiry_step2_title', $meta('_alsalam_inquiry_step2_title', 'Inquiry & Technical Scope'));
+        alsalam_render_meta_textarea('Description', '_alsalam_inquiry_step2_desc', $meta('_alsalam_inquiry_step2_desc', 'Specify your manufacturing, packaging, or product distribution requirements.'));
         echo '</div>';
         
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-thumbs-up"></span> Form Configuration</div>';
@@ -170,7 +173,7 @@ function alsalam_page_settings_html($post) {
         alsalam_render_meta_textarea('Culture Description', '_alsalam_joinus_culture_desc', $meta('_alsalam_joinus_culture_desc', 'Join a world-class team of sterile manufacturing specialists, pharmaceutical engineers, and clinical professionals dedicated to setting new benchmarks in Iraq.'));
         echo '</div>';
 
-        echo '<div class="alsalam-section-title"><span class="dashicons dashicons-[#10b981]"></span> Application Form Section</div>';
+        echo '<div class="alsalam-section-title"><span class="dashicons dashicons-forms"></span> Application Form Section</div>';
         echo '<div class="alsalam-form-row" style="background:#fff; border:1px solid #e2e8f0; padding:15px; border-radius:6px;">';
         alsalam_render_meta_input('Form Badge', '_alsalam_joinus_form_badge', $meta('_alsalam_joinus_form_badge', 'Careers Intake'));
         alsalam_render_meta_input('Form Title', '_alsalam_joinus_form_title', $meta('_alsalam_joinus_form_title', 'Submit Your Profile'));
@@ -183,106 +186,122 @@ function alsalam_page_settings_html($post) {
 
     // --- TAB: ABOUT ---
     if ($template === 'page-about.php') {
+        $about_defaults = alsalam_get_about_defaults();
+        $ab_meta = function($key) use ($meta, $about_defaults) {
+            return $meta($key, $about_defaults[$key] ?? '');
+        };
+
         // Corporate Profile
         echo '<div id="tab-about-corp" class="alsalam-tab-content">';
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-building"></span> Corporate Profile</div>';
-        alsalam_render_meta_input('Badge', '_alsalam_about_corp_profile_badge', $meta('_alsalam_about_corp_profile_badge'));
-        alsalam_render_meta_input('Title', '_alsalam_about_corp_profile_title', $meta('_alsalam_about_corp_profile_title'));
-        alsalam_render_meta_textarea('Description 1', '_alsalam_about_corp_profile_desc1', $meta('_alsalam_about_corp_profile_desc1'));
-        alsalam_render_meta_textarea('Description 2', '_alsalam_about_corp_profile_desc2', $meta('_alsalam_about_corp_profile_desc2'));
+        alsalam_render_meta_input('Badge', '_alsalam_about_corp_profile_badge', $ab_meta('_alsalam_about_corp_profile_badge'));
+        alsalam_render_meta_input('Title', '_alsalam_about_corp_profile_title', $ab_meta('_alsalam_about_corp_profile_title'));
+        alsalam_render_meta_textarea('Description 1', '_alsalam_about_corp_profile_desc1', $ab_meta('_alsalam_about_corp_profile_desc1'));
+        alsalam_render_meta_textarea('Description 2', '_alsalam_about_corp_profile_desc2', $ab_meta('_alsalam_about_corp_profile_desc2'));
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-yes-alt"></span> Standards</div>';
-        alsalam_render_meta_input('Standards Title', '_alsalam_about_standards_title', $meta('_alsalam_about_standards_title'));
-        alsalam_render_meta_textarea('Standards Desc', '_alsalam_about_standards_desc', $meta('_alsalam_about_standards_desc'));
-        alsalam_render_meta_input('Aseptic Title', '_alsalam_about_aseptic_title', $meta('_alsalam_about_aseptic_title'));
-        alsalam_render_meta_textarea('Aseptic Desc', '_alsalam_about_aseptic_desc', $meta('_alsalam_about_aseptic_desc'));
+        alsalam_render_meta_input('Standards Title', '_alsalam_about_standards_title', $ab_meta('_alsalam_about_standards_title'));
+        alsalam_render_meta_textarea('Standards Desc', '_alsalam_about_standards_desc', $ab_meta('_alsalam_about_standards_desc'));
+        alsalam_render_meta_input('Aseptic Title', '_alsalam_about_aseptic_title', $ab_meta('_alsalam_about_aseptic_title'));
+        alsalam_render_meta_textarea('Aseptic Desc', '_alsalam_about_aseptic_desc', $ab_meta('_alsalam_about_aseptic_desc'));
         echo '</div>';
 
         // Vision & Mission
         echo '<div id="tab-about-vision" class="alsalam-tab-content">';
-        alsalam_render_meta_input('Main Section Title', '_alsalam_about_purpose_title', $meta('_alsalam_about_purpose_title'));
+        alsalam_render_meta_input('Main Section Title', '_alsalam_about_purpose_title', $ab_meta('_alsalam_about_purpose_title'));
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-visibility"></span> Vision</div>';
-        alsalam_render_meta_input('Vision Title', '_alsalam_about_vision_title', $meta('_alsalam_about_vision_title'));
-        alsalam_render_meta_textarea('Vision Desc', '_alsalam_about_vision_desc', $meta('_alsalam_about_vision_desc'));
-        alsalam_render_meta_input('Vision Badge', '_alsalam_about_vision_badge', $meta('_alsalam_about_vision_badge'));
+        alsalam_render_meta_input('Vision Title', '_alsalam_about_vision_title', $ab_meta('_alsalam_about_vision_title'));
+        alsalam_render_meta_textarea('Vision Desc', '_alsalam_about_vision_desc', $ab_meta('_alsalam_about_vision_desc'));
+        alsalam_render_meta_input('Vision Badge', '_alsalam_about_vision_badge', $ab_meta('_alsalam_about_vision_badge'));
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-flag"></span> Mission</div>';
-        alsalam_render_meta_input('Mission Title', '_alsalam_about_mission_title', $meta('_alsalam_about_mission_title'));
-        alsalam_render_meta_textarea('Mission Desc', '_alsalam_about_mission_desc', $meta('_alsalam_about_mission_desc'));
-        alsalam_render_meta_input('Mission Badge', '_alsalam_about_mission_badge', $meta('_alsalam_about_mission_badge'));
+        alsalam_render_meta_input('Mission Title', '_alsalam_about_mission_title', $ab_meta('_alsalam_about_mission_title'));
+        alsalam_render_meta_textarea('Mission Desc', '_alsalam_about_mission_desc', $ab_meta('_alsalam_about_mission_desc'));
+        alsalam_render_meta_input('Mission Badge', '_alsalam_about_mission_badge', $ab_meta('_alsalam_about_mission_badge'));
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-heart"></span> Values</div>';
-        alsalam_render_meta_input('Values Title', '_alsalam_about_values_title', $meta('_alsalam_about_values_title'));
-        alsalam_render_meta_input('Value 1', '_alsalam_about_values_val1', $meta('_alsalam_about_values_val1'));
-        alsalam_render_meta_input('Value 2', '_alsalam_about_values_val2', $meta('_alsalam_about_values_val2'));
-        alsalam_render_meta_input('Value 3', '_alsalam_about_values_val3', $meta('_alsalam_about_values_val3'));
-        alsalam_render_meta_input('Values Badge', '_alsalam_about_values_badge', $meta('_alsalam_about_values_badge'));
+        alsalam_render_meta_input('Values Title', '_alsalam_about_values_title', $ab_meta('_alsalam_about_values_title'));
+        alsalam_render_meta_input('Value 1', '_alsalam_about_values_val1', $ab_meta('_alsalam_about_values_val1'));
+        alsalam_render_meta_input('Value 2', '_alsalam_about_values_val2', $ab_meta('_alsalam_about_values_val2'));
+        alsalam_render_meta_input('Value 3', '_alsalam_about_values_val3', $ab_meta('_alsalam_about_values_val3'));
+        alsalam_render_meta_input('Values Badge', '_alsalam_about_values_badge', $ab_meta('_alsalam_about_values_badge'));
         echo '</div>';
 
         // Metrics & CTA
         echo '<div id="tab-about-metrics" class="alsalam-tab-content">';
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-chart-bar"></span> Capabilities Header</div>';
-        alsalam_render_meta_input('Badge', '_alsalam_about_cap_badge', $meta('_alsalam_about_cap_badge'));
-        alsalam_render_meta_input('Title', '_alsalam_about_cap_title', $meta('_alsalam_about_cap_title'));
-        alsalam_render_meta_textarea('Description', '_alsalam_about_cap_desc', $meta('_alsalam_about_cap_desc'));
+        alsalam_render_meta_input('Badge', '_alsalam_about_cap_badge', $ab_meta('_alsalam_about_cap_badge'));
+        alsalam_render_meta_input('Title', '_alsalam_about_cap_title', $ab_meta('_alsalam_about_cap_title'));
+        alsalam_render_meta_textarea('Description', '_alsalam_about_cap_desc', $ab_meta('_alsalam_about_cap_desc'));
         
         for ($i=1; $i<=4; $i++) {
             echo '<div class="alsalam-section-title"><span class="dashicons dashicons-plus-alt2"></span> Metric ' . $i . '</div>';
-            alsalam_render_meta_input("Value $i", "_alsalam_about_metric{$i}_val", $meta("_alsalam_about_metric{$i}_val"));
-            alsalam_render_meta_input("Title $i", "_alsalam_about_metric{$i}_title", $meta("_alsalam_about_metric{$i}_title"));
-            alsalam_render_meta_input("Desc $i", "_alsalam_about_metric{$i}_desc", $meta("_alsalam_about_metric{$i}_desc"));
+            alsalam_render_meta_input("Value $i", "_alsalam_about_metric{$i}_val", $ab_meta("_alsalam_about_metric{$i}_val"));
+            alsalam_render_meta_input("Title $i", "_alsalam_about_metric{$i}_title", $ab_meta("_alsalam_about_metric{$i}_title"));
+            alsalam_render_meta_input("Desc $i", "_alsalam_about_metric{$i}_desc", $ab_meta("_alsalam_about_metric{$i}_desc"));
         }
 
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-megaphone"></span> Call to Action</div>';
-        alsalam_render_meta_input('CTA Title', '_alsalam_about_cta_title', $meta('_alsalam_about_cta_title'));
-        alsalam_render_meta_textarea('CTA Desc', '_alsalam_about_cta_desc', $meta('_alsalam_about_cta_desc'));
-        alsalam_render_meta_input('Button Text', '_alsalam_submit_inquiry_btn', $meta('_alsalam_submit_inquiry_btn'));
+        alsalam_render_meta_input('CTA Title', '_alsalam_about_cta_title', $ab_meta('_alsalam_about_cta_title'));
+        alsalam_render_meta_textarea('CTA Desc', '_alsalam_about_cta_desc', $ab_meta('_alsalam_about_cta_desc'));
+        alsalam_render_meta_input('Button Text', '_alsalam_submit_inquiry_btn', $ab_meta('_alsalam_submit_inquiry_btn'));
         echo '</div>';
     }
 
     // --- TAB: CONTACT ---
     if ($template === 'page-contact.php') {
+        $c_defaults = alsalam_get_default_contact_info();
         echo '<div id="tab-contact" class="alsalam-tab-content">';
         
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-location"></span> 1. Facility Location Card</div>';
-        alsalam_render_meta_input('Facility Title', '_alsalam_contact_facility_title', $meta('_alsalam_contact_facility_title', 'Our Facility'));
-        alsalam_render_meta_textarea('Facility Description', '_alsalam_contact_facility_desc', $meta('_alsalam_contact_facility_desc', 'AL-SALAM Pharmaceutical Plant, Industrial Zone, Baghdad, Iraq.'));
+        alsalam_render_meta_input('Facility Title', '_alsalam_contact_facility_title', $meta('_alsalam_contact_facility_title', $c_defaults['facility_title']));
+        alsalam_render_meta_textarea('Facility Description', '_alsalam_contact_facility_desc', $meta('_alsalam_contact_facility_desc', $c_defaults['facility_desc']));
         
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-phone"></span> 2. Phone Numbers Card</div>';
-        alsalam_render_meta_input('Phone Title', '_alsalam_contact_phone_title', $meta('_alsalam_contact_phone_title', 'Call Us Direct'));
-        alsalam_render_meta_textarea('Phone Description', '_alsalam_contact_phone_desc', $meta('_alsalam_contact_phone_desc', 'Our customer support and clinical representatives are available.'));
+        alsalam_render_meta_input('Phone Title', '_alsalam_contact_phone_title', $meta('_alsalam_contact_phone_title', $c_defaults['phone_title']));
+        alsalam_render_meta_textarea('Phone Description', '_alsalam_contact_phone_desc', $meta('_alsalam_contact_phone_desc', $c_defaults['phone_desc']));
         
         // Repeater for Phones
         $phones = get_post_meta($post->ID, '_alsalam_contact_phones', true);
-        if (empty($phones)) $phones = ['+964 770 000 0000', '+964 780 000 0000'];
-        alsalam_render_meta_repeater('Phone Numbers', '_alsalam_contact_phones', $phones, '+964 XXXXXXXXX');
+        if (!is_array($phones) || empty($phones)) $phones = [''];
+        alsalam_render_meta_repeater('Phone Numbers', '_alsalam_contact_phones', $phones, '+964 XXX XXX XXXX');
 
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-email-alt"></span> 3. Email Channels Card</div>';
-        alsalam_render_meta_input('Email Title', '_alsalam_contact_email_title', $meta('_alsalam_contact_email_title', 'Email Channels'));
-        alsalam_render_meta_textarea('Email Description', '_alsalam_contact_email_desc', $meta('_alsalam_contact_email_desc', 'Drop us a message and our specialists will respond within 24 hours.'));
+        alsalam_render_meta_input('Email Title', '_alsalam_contact_email_title', $meta('_alsalam_contact_email_title', $c_defaults['email_title']));
+        alsalam_render_meta_textarea('Email Description', '_alsalam_contact_email_desc', $meta('_alsalam_contact_email_desc', $c_defaults['email_desc']));
         
         // Repeater for Emails
         $emails = get_post_meta($post->ID, '_alsalam_contact_emails', true);
-        if (empty($emails)) $emails = ['info@alsalam-pharma.com', 'sales@alsalam-pharma.com'];
-        alsalam_render_meta_repeater('Email Addresses', '_alsalam_contact_emails', $emails, 'mail@company.com');
+        if (!is_array($emails) || empty($emails)) $emails = $c_defaults['emails'];
+        $email_placeholder = !empty($c_defaults['emails'][0]) ? $c_defaults['emails'][0] : 'contact@domain.com';
+        alsalam_render_meta_repeater('Email Addresses', '_alsalam_contact_emails', $emails, $email_placeholder);
 
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-clock"></span> 4. Working Hours Card</div>';
-        alsalam_render_meta_input('Hours Title', '_alsalam_contact_hours_title', $meta('_alsalam_contact_hours_title', 'Shift Schedules'));
-        alsalam_render_meta_textarea('Hours Description', '_alsalam_contact_hours_desc', $meta('_alsalam_contact_hours_desc', 'Our offices are active during corporate weekdays.'));
-        alsalam_render_meta_input('Working Hours Value', '_alsalam_contact_hours_val', $meta('_alsalam_contact_hours_val', 'Sun - Thu: 8:00 AM - 4:00 PM'));
-        alsalam_render_meta_input('Closed Days Text', '_alsalam_contact_hours_closed', $meta('_alsalam_contact_hours_closed', 'Closed on Friday & Saturday'));
+        alsalam_render_meta_input('Hours Title', '_alsalam_contact_hours_title', $meta('_alsalam_contact_hours_title', $c_defaults['hours_title']));
+        alsalam_render_meta_textarea('Hours Description', '_alsalam_contact_hours_desc', $meta('_alsalam_contact_hours_desc', $c_defaults['hours_desc']));
+        alsalam_render_meta_input('Working Hours Value', '_alsalam_contact_hours_val', $meta('_alsalam_contact_hours_val', $c_defaults['hours_val']));
+        alsalam_render_meta_input('Closed Days Text', '_alsalam_contact_hours_closed', $meta('_alsalam_contact_hours_closed', $c_defaults['hours_closed']));
 
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-feedback"></span> 5. Contact Form Section</div>';
-        alsalam_render_meta_input('Form Badge', '_alsalam_contact_form_badge', $meta('_alsalam_contact_form_badge', 'Message Us'));
-        alsalam_render_meta_input('Form Title', '_alsalam_contact_form_title', $meta('_alsalam_contact_form_title', 'Send a Direct Message'));
-        alsalam_render_meta_textarea('Form Description', '_alsalam_contact_form_desc', $meta('_alsalam_contact_form_desc', 'Please complete the form below. Our corporate relations team will route your inquiry to the appropriate medical or commercial specialist.'));
+        alsalam_render_meta_input('Form Badge', '_alsalam_contact_form_badge', $meta('_alsalam_contact_form_badge', $c_defaults['form_badge']));
+        alsalam_render_meta_input('Form Title', '_alsalam_contact_form_title', $meta('_alsalam_contact_form_title', $c_defaults['form_title']));
+        alsalam_render_meta_textarea('Form Description', '_alsalam_contact_form_desc', $meta('_alsalam_contact_form_desc', $c_defaults['form_desc']));
 
         echo '<div class="alsalam-section-title"><span class="dashicons dashicons-admin-site-alt3"></span> 6. Map Section</div>';
-        alsalam_render_meta_input('Map Badge', '_alsalam_contact_map_badge', $meta('_alsalam_contact_map_badge', 'Interactive Center'));
-        alsalam_render_meta_input('Map Title', '_alsalam_contact_map_title', $meta('_alsalam_contact_map_title', 'Clinical Logistics'));
-        alsalam_render_meta_textarea('Map Description', '_alsalam_contact_map_desc', $meta('_alsalam_contact_map_desc', 'Direct shipping corridors connecting to critical hospital supply lines.'));
-        alsalam_render_meta_input('Map Co-ordinates Title', '_alsalam_contact_map_coords', $meta('_alsalam_contact_map_coords', 'Co-ordinates'));
-        alsalam_render_meta_input('Map GMP Title', '_alsalam_contact_map_gmp', $meta('_alsalam_contact_map_gmp', 'GMP Zone'));
-        alsalam_render_meta_input('Map Class A Text', '_alsalam_contact_map_classa', $meta('_alsalam_contact_map_classa', 'Class A Certified'));
+        alsalam_render_meta_input('Map Badge', '_alsalam_contact_map_badge', $meta('_alsalam_contact_map_badge', $c_defaults['map_badge']));
+        alsalam_render_meta_input('Map Title', '_alsalam_contact_map_title', $meta('_alsalam_contact_map_title', $c_defaults['map_title']));
+        alsalam_render_meta_textarea('Map Description', '_alsalam_contact_map_desc', $meta('_alsalam_contact_map_desc', $c_defaults['map_desc']));
+        alsalam_render_meta_input('Map Pin Title', '_alsalam_contact_map_pin_title', $meta('_alsalam_contact_map_pin_title', $c_defaults['map_pin_title']));
+        alsalam_render_meta_input('Map Pin Subtitle / City', '_alsalam_contact_map_pin_sub', $meta('_alsalam_contact_map_pin_sub', $c_defaults['map_pin_sub']));
+        alsalam_render_meta_input('Map Co-ordinates Title', '_alsalam_contact_map_coords', $meta('_alsalam_contact_map_coords', $c_defaults['map_coords']));
+        alsalam_render_meta_input('Map Co-ordinates Value', '_alsalam_contact_map_coords_val', $meta('_alsalam_contact_map_coords_val', $c_defaults['map_coords_val']));
+        alsalam_render_meta_input('Google Maps Direct Link ("Open in Maps")', '_alsalam_contact_map_url', $meta('_alsalam_contact_map_url', $c_defaults['map_url']));
+        alsalam_render_meta_textarea('Google Maps Embed URL (iframe src)', '_alsalam_contact_map_embed_url', $meta('_alsalam_contact_map_embed_url', $c_defaults['map_embed_url']));
+        alsalam_render_meta_input('Map GMP Title', '_alsalam_contact_map_gmp', $meta('_alsalam_contact_map_gmp', $c_defaults['map_gmp']));
+        alsalam_render_meta_input('Map Class A Text', '_alsalam_contact_map_classa', $meta('_alsalam_contact_map_classa', $c_defaults['map_classa']));
 
         echo '</div>';
+    }
+
+    if (function_exists('alsalam_render_capability_metabox_panels')) {
+        alsalam_render_capability_metabox_panels($post, $template);
     }
 }
 
@@ -350,7 +369,7 @@ function alsalam_save_page_meta($post_id) {
         '_alsalam_contact_email_title', '_alsalam_contact_email_desc',
         '_alsalam_contact_hours_title', '_alsalam_contact_hours_desc', '_alsalam_contact_hours_val', '_alsalam_contact_hours_closed',
         '_alsalam_contact_form_badge', '_alsalam_contact_form_title', '_alsalam_contact_form_desc',
-        '_alsalam_contact_map_badge', '_alsalam_contact_map_title', '_alsalam_contact_map_desc', '_alsalam_contact_map_coords', '_alsalam_contact_map_gmp', '_alsalam_contact_map_classa',
+        '_alsalam_contact_map_badge', '_alsalam_contact_map_title', '_alsalam_contact_map_desc', '_alsalam_contact_map_pin_title', '_alsalam_contact_map_pin_sub', '_alsalam_contact_map_coords', '_alsalam_contact_map_coords_val', '_alsalam_contact_map_gmp', '_alsalam_contact_map_classa',
         
         // Inquiry Page Scalar Fields
         '_alsalam_inquiry_step1_badge', '_alsalam_inquiry_step1_title', '_alsalam_inquiry_step1_desc',
@@ -372,6 +391,17 @@ function alsalam_save_page_meta($post_id) {
         }
     }
 
+    foreach (['_alsalam_contact_map_url', '_alsalam_contact_map_embed_url'] as $url_field) {
+        if (isset($_POST[$url_field])) {
+            $clean_url = esc_url_raw(wp_unslash($_POST[$url_field]));
+            if ($clean_url !== '') {
+                update_post_meta($post_id, $url_field, $clean_url);
+            } else {
+                delete_post_meta($post_id, $url_field);
+            }
+        }
+    }
+
     // Save Repeater Fields
     $repeaters = ['_alsalam_contact_phones', '_alsalam_contact_emails'];
     foreach ($repeaters as $rep) {
@@ -384,5 +414,9 @@ function alsalam_save_page_meta($post_id) {
         } else {
             delete_post_meta($post_id, $rep);
         }
+    }
+
+    if (function_exists('alsalam_save_capability_meta')) {
+        alsalam_save_capability_meta($post_id);
     }
 }

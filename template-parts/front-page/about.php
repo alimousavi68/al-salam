@@ -16,9 +16,15 @@ defined('ABSPATH') || exit;
             <!-- Left Column (Visuals) -->
             <div class="relative w-full max-w-xl mx-auto lg:max-w-none flex justify-center lg:justify-start pt-8 sm:pt-10 lg:pt-0">
             <div class="relative group w-full max-w-[380px] sm:max-w-[432px] h-[320px] sm:h-[437px] mx-auto">
+                <?php
+                $about_deco_url = alsalam_fix_asset_url(get_theme_mod('_alsalam_about_deco', alsalam_img('image-icon.png')));
+                $about_img_url  = alsalam_fix_asset_url(get_theme_mod('_alsalam_about_img', alsalam_img('about-bg.jpg')));
+                ?>
                     <img 
-                        src="<?php echo esc_url(alsalam_fix_asset_url(get_theme_mod('_alsalam_about_deco', alsalam_img('image-icon.png')))); ?>" 
-                        alt="" 
+                        src="<?php echo esc_url($about_deco_url); ?>" 
+                        <?php echo alsalam_img_dim_attrs($about_deco_url); ?>
+                        loading="lazy" decoding="async"
+                        alt="" aria-hidden="true"
                         class="absolute top-[-30px] left-[-20px] sm:top-[-62px] sm:left-[-56px] w-[135px] h-[150px] sm:w-[192px] sm:h-[217px] z-20 pointer-events-none transform transition-transform duration-500 group-hover:scale-105"
                     />
 
@@ -28,17 +34,18 @@ defined('ABSPATH') || exit;
                         <div class="absolute inset-0 bg-gradient-to-br from-primary/50 via-primary/10 to-transparent pointer-events-none z-10 mix-blend-normal"></div>
                         
                         <img 
-                            src="<?php echo esc_url(alsalam_fix_asset_url(get_theme_mod('_alsalam_about_img', alsalam_img('about-bg.jpg')))); ?>" 
-                            alt="<?php esc_attr_e('AL-SALAM Sterile Manufacturing Facility', 'alsalam'); ?>" 
-                            loading="lazy" 
+                            src="<?php echo esc_url($about_img_url); ?>" 
+                            <?php echo alsalam_img_dim_attrs($about_img_url); ?>
+                            alt="<?php echo esc_attr(pll__('AL-SALAM Sterile Manufacturing Facility')); ?>" 
+                            loading="lazy" decoding="async"
                             class="about-img-parallax h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                     </div>
 
                     <a 
-                        href="<?php echo esc_url(get_theme_mod('_alsalam_about_btn_link', '#')); ?>" 
+                        href="<?php echo esc_url(alsalam_localize_url(get_theme_mod('_alsalam_about_btn_link', '#'))); ?>" 
                         class="absolute bottom-[-10px] sm:bottom-[25px] end-0 sm:end-[-54px] flex items-center justify-center gap-3 bg-[#071D2C] hover:bg-primary active:scale-95 text-white font-medium rounded-full shadow-2xl transition-all duration-300 group/btn focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 z-20 font-sans min-w-[160px] sm:min-w-[223px] min-h-[48px] sm:min-h-[65px]"
-                        aria-label="<?php esc_attr_e('Learn More', 'alsalam'); ?>"
+                        aria-label="<?php echo esc_attr(pll__('Learn More')); ?>"
                     >
                         <span class="text-sm sm:text-base font-semibold tracking-wide"><?php echo esc_html(pll__(get_theme_mod('_alsalam_about_btn_text', 'Learn More'))); ?></span>
                         <svg 
@@ -81,7 +88,7 @@ defined('ABSPATH') || exit;
                     <li class="flex items-center gap-4 group/item">
                         <div class="flex-shrink-0 w-16 h-16 rounded-full bg-primary p-[5px] flex items-center justify-center shadow-md transition-all duration-300 group-hover/item:scale-105" aria-hidden="true">
                             <?php if (!empty($feature['icon'])) : ?>
-                            <img src="<?php echo esc_url($feature['icon']); ?>" class="w-full h-full" alt="" loading="lazy" />
+                            <img src="<?php echo esc_url(alsalam_fix_asset_url($feature['icon'])); ?>" width="54" height="54" class="w-full h-full object-contain" alt="" loading="lazy" decoding="async" />
                             <?php endif; ?>
                         </div>
                         <span class="text-[#071D2C] font-bold text-base leading-snug tracking-tight font-heading">

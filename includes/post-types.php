@@ -35,7 +35,7 @@ function alsalam_register_custom_post_types() {
         'query_var'          => true,
         'rewrite'            => ['slug' => 'products', 'with_front' => false],
         'capability_type'    => 'post',
-        'has_archive'        => true,
+        'has_archive'        => false,
         'hierarchical'       => false,
         'menu_position'      => 20,
         'menu_icon'          => 'dashicons-products',
@@ -77,9 +77,9 @@ function alsalam_register_custom_post_types() {
         'show_ui'            => true,
         'show_in_menu'       => true,
         'query_var'          => true,
-        'rewrite'            => ['slug' => 'gallery-item', 'with_front' => false],
+        'rewrite'            => ['slug' => 'gallery', 'with_front' => false],
         'capability_type'    => 'post',
-        'has_archive'        => true,
+        'has_archive'        => false,
         'hierarchical'       => false,
         'menu_position'      => 21,
         'menu_icon'          => 'dashicons-format-gallery',
@@ -101,4 +101,8 @@ function alsalam_register_custom_post_types() {
         'hierarchical'      => true,
         'rewrite'           => ['slug' => 'gallery-category'],
     ]);
+
+    // Ensure pagination for /products/page/N/ and /gallery/page/N/ works cleanly before CPT single rules
+    add_rewrite_rule('^products/page/([0-9]{1,})/?$', 'index.php?pagename=products&paged=$matches[1]', 'top');
+    add_rewrite_rule('^gallery/page/([0-9]{1,})/?$', 'index.php?pagename=gallery&paged=$matches[1]', 'top');
 }
